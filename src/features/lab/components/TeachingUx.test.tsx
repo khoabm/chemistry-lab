@@ -6,6 +6,7 @@ import { chemicals } from '../../../simulation/chemicals/catalog'
 import { mixReactions } from '../../../simulation/reactions/mixReactions'
 import { heatReactions } from '../../../simulation/reactions/heatReactions'
 import { evaluateReaction } from '../../../simulation/engine/evaluateReaction'
+import { formatFormula } from '../renderers/chemicalNotation'
 
 describe('M7 teaching workflow', () => {
   it('lets learners open and close Help without changing their experiment', () => {
@@ -110,10 +111,10 @@ describe('M7 educational result presentation', () => {
     render(<ReactionObservation result={result} />)
     expect(screen.getByRole('heading', { name: `${result.name}.` })).toBeInTheDocument()
     expect(screen.queryByText('Reaction identified:')).not.toBeInTheDocument()
-    expect(screen.getByText(result.equation)).toBeInTheDocument()
+    expect(screen.getByText(formatFormula(result.equation))).toBeInTheDocument()
     expect(screen.getByText(result.observation)).toBeInTheDocument()
     const products = screen.getByText('Products').nextElementSibling
-    for (const product of result.products) expect(products).toHaveTextContent(`${product.name} (${product.formula})`)
+    for (const product of result.products) expect(products).toHaveTextContent(`${product.name} (${formatFormula(product.formula)})`)
     if (result.effects.some((effect) => effect.type === 'precipitate')) expect(screen.getByText(/↓ marks a precipitate/)).toBeInTheDocument()
     if (result.effects.some((effect) => effect.type === 'gas')) expect(screen.getByText(/↑ marks gas/)).toBeInTheDocument()
   })
