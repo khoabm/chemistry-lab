@@ -103,5 +103,5 @@ Kỳ vọng SGK dựa trên kiến thức hoá học phổ thông Việt Nam, **
 | F11 short-landscape Enlarged View | Done: vessel stays beside the explanation at 844×390 | CSS contract test; browser screenshot |
 | F12 favicon and heading period | Done | static asset and component tests |
 
-Automated: `npm run typecheck`, `npm run lint` and `npm test` (748 tests / 70 files) pass locally. Browser (Chrome via Playwright, English): R1–R5, R9, R10, no-reaction, R8 heat, indicators R11–R13, landscape Enlarged View. **Not re-verified:** Vietnamese indicator visuals in the browser, 390×844 after the changes, reduced-motion, R7 gas in a Beaker, Test tube indicator copy, touch devices and screen readers.
+Automated: `npm run typecheck`, `npm run lint` and `npm test` (748 tests / 76 files) pass locally. Browser (Chrome via Playwright, English): R1–R5, R9, R10, no-reaction, R8 heat, indicators R11–R13, landscape Enlarged View. **Not re-verified:** Vietnamese indicator visuals in the browser, 390×844 after the changes, reduced-motion, R7 gas in a Beaker, Test tube indicator copy, touch devices and screen readers.
 
