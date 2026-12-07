@@ -46,7 +46,7 @@ export const EquipmentVisual = memo(function EquipmentVisual({ equipmentType, co
           <path data-vessel-interior-detail="beaker" d="M31 39h9M31 50h6M31 61h9M31 72h6M63 37v37" />
           <defs><clipPath id={clipId}><path d="M26 32h44v47a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4Z" /></clipPath></defs>
           <g clipPath={`url(#${clipId})`}>
-            <ContainerContentsVisual layout={layout} reacted={reactionResult?.status === 'reaction'} solidColor={solidColor} effects={resultEffects} presentation={presentation} replayStage={replayStage} />
+            <ContainerContentsVisual layout={layout} reacted={reactionResult?.status === 'reaction'} mixed={reactionResult?.status === 'no-reaction' && reactionResult.trigger === 'mix'} solidColor={solidColor} effects={resultEffects} presentation={presentation} replayStage={replayStage} />
             <ReactionEffectsVisual effects={effects} layout={layout} presentation={presentation} />
             {boiling && <WaterBoilingVisual layout={layout} narrow={false} />}
           </g>
@@ -58,7 +58,7 @@ export const EquipmentVisual = memo(function EquipmentVisual({ equipmentType, co
           <path data-vessel-interior-detail="test-tube" d="M43 30v41M55 78h1" />
           <defs><clipPath id={clipId}><path d="M38 23h24v52a12 12 0 0 1-24 0Z" /></clipPath></defs>
           <g clipPath={`url(#${clipId})`}>
-            <ContainerContentsVisual layout={layout} reacted={reactionResult?.status === 'reaction'} solidColor={solidColor} effects={resultEffects} presentation={presentation} replayStage={replayStage} />
+            <ContainerContentsVisual layout={layout} reacted={reactionResult?.status === 'reaction'} mixed={reactionResult?.status === 'no-reaction' && reactionResult.trigger === 'mix'} solidColor={solidColor} effects={resultEffects} presentation={presentation} replayStage={replayStage} />
             <ReactionEffectsVisual effects={effects} layout={layout} presentation={presentation} />
             {boiling && <WaterBoilingVisual layout={layout} narrow />}
           </g>

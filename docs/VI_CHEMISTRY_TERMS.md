@@ -52,6 +52,9 @@ record the reviewer, reference and approval date here once reviewed.
 | `product.copper-metal` | Copper metal | Đồng kim loại | Machine-assisted draft (Claude, 2026-12-07); pending teacher/SGK |
 | `product.zinc-chloride` | Zinc chloride | Kẽm clorua | Machine-assisted draft (Claude, 2026-12-07); pending teacher/SGK |
 | `product.hydrogen` | Hydrogen | Hiđro | Machine-assisted draft (Claude, 2026-12-07); pending teacher/SGK |
+| `chemical.litmus` | Litmus solution | Dung dịch quỳ tím | Machine-assisted draft (Claude, 2026-12-07); pending teacher/SGK |
+| `chemical.phenolphthalein` | Phenolphthalein solution | Dung dịch phenolphtalein | Machine-assisted draft (Claude, 2026-12-07); pending teacher/SGK |
+| `reaction.R11.name` … `reaction.R14.name` / `.explanation` | Litmus in acid / Litmus in base / Phenolphthalein in base / Phenolphthalein in sodium carbonate | Quỳ tím trong axit / Quỳ tím trong bazơ / Phenolphtalein trong bazơ / Phenolphtalein trong dung dịch natri cacbonat | Machine-assisted draft (Claude, 2026-12-07); pending teacher/SGK |
 
 Formulas/equations never belong in translation overrides. Limiting/excess reactants,
 consumption and reaction chaining remain deferred product decisions.

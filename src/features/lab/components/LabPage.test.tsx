@@ -78,7 +78,7 @@ describe('M2 chemical and container interactions', () => {
   })
   it('shows the full catalog and accepts only a selected supported container', () => {
     const palette = screen.getByRole('region', { name: 'Chemicals' })
-    expect(within(palette).getAllByRole('button')).toHaveLength(13)
+    expect(within(palette).getAllByRole('button')).toHaveLength(15)
     for (const chemical of chemicals) {
       expect(within(palette).getByText(chemical.formula)).toBeInTheDocument()
       expect(within(palette).getByRole('button', { name: `Add ${chemical.name}` })).toBeDisabled()
@@ -183,10 +183,10 @@ describe('M3 explicit mixing', () => {
     mix.focus()
     fireEvent.click(mix, { detail: 0 })
     expect(screen.getByRole('tab', { name: 'Result' })).toHaveFocus()
-    expect(screen.getByRole('status', { name: 'Mix result' })).toHaveTextContent('Silver chloride precipitation.')
+    expect(screen.getByRole('status', { name: 'Mix result' })).toHaveTextContent('Silver chloride precipitation')
     fireEvent.click(screen.getByRole('tab', { name: 'Sample' }))
     fireEvent.click(mix)
-    expect(screen.getByRole('status', { name: 'Mix result' })).toHaveTextContent('Silver chloride precipitation.')
+    expect(screen.getByRole('status', { name: 'Mix result' })).toHaveTextContent('Silver chloride precipitation')
     fireEvent.click(screen.getByRole('tab', { name: 'Sample' }))
     expect(within(screen.getByRole('list', { name: 'Container contents' })).getAllByRole('listitem')).toHaveLength(2)
     fireEvent.keyDown(screen.getByRole('button', { name: 'Beaker 1' }), { key: 'ArrowRight' })
@@ -401,12 +401,12 @@ describe('M5 alcohol lamp interaction', () => {
 
 describe('M4 reaction visualization', () => {
   const reactions = [
-    { first: 'Silver nitrate', second: 'Sodium chloride', name: 'Silver chloride precipitation', type: 'precipitate', observation: 'A white precipitate forms.', equation: 'AgNO3 + NaCl → AgCl↓ + NaNO3', explanation: 'Silver ions and chloride ions form insoluble silver chloride, producing a white precipitate.' },
-    { first: 'Copper(II) sulfate', second: 'Sodium hydroxide', name: 'Copper(II) hydroxide precipitation', type: 'precipitate', observation: 'A blue precipitate forms.', equation: 'CuSO4 + 2NaOH → Cu(OH)2↓ + Na2SO4', explanation: 'Copper(II) ions react with hydroxide ions to form insoluble copper(II) hydroxide.' },
-    { first: 'Iron(III) chloride', second: 'Sodium hydroxide', name: 'Iron(III) hydroxide precipitation', type: 'precipitate', observation: 'A reddish-brown precipitate forms.', equation: 'FeCl3 + 3NaOH → Fe(OH)3↓ + 3NaCl', explanation: 'Iron(III) ions react with hydroxide ions to form insoluble iron(III) hydroxide.' },
-    { first: 'Calcium chloride', second: 'Sodium carbonate', name: 'Calcium carbonate precipitation', type: 'precipitate', observation: 'A white precipitate forms.', equation: 'CaCl2 + Na2CO3 → CaCO3↓ + 2NaCl', explanation: 'Calcium ions and carbonate ions form insoluble calcium carbonate.' },
-    { first: 'Hydrochloric acid', second: 'Sodium bicarbonate', name: 'Acid and bicarbonate gas formation', type: 'gas', observation: 'Gas bubbles are produced.', equation: 'HCl + NaHCO3 → NaCl + H2O + CO2↑', explanation: 'The reaction releases carbon dioxide gas, which appears as bubbles.' },
-    { first: 'Hydrochloric acid', second: 'Sodium hydroxide', name: 'Simplified acid-base neutralization', type: 'temperature-rise', observation: 'A subtle temperature rise is indicated; no precipitate or gas forms.', equation: 'HCl + NaOH → NaCl + H2O', explanation: 'Hydrochloric acid and sodium hydroxide neutralize each other to form water and sodium chloride.' },
+    { first: 'Silver nitrate', second: 'Sodium chloride', name: 'Silver chloride precipitation', type: 'precipitate', observation: 'A white precipitate forms.', equation: 'AgNO₃ + NaCl → AgCl↓ + NaNO₃', explanation: 'Silver ions and chloride ions form insoluble silver chloride, producing a white precipitate.' },
+    { first: 'Copper(II) sulfate', second: 'Sodium hydroxide', name: 'Copper(II) hydroxide precipitation', type: 'precipitate', observation: 'A blue precipitate forms.', equation: 'CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄', explanation: 'Copper(II) ions react with hydroxide ions to form insoluble copper(II) hydroxide.' },
+    { first: 'Iron(III) chloride', second: 'Sodium hydroxide', name: 'Iron(III) hydroxide precipitation', type: 'precipitate', observation: 'A reddish-brown precipitate forms.', equation: 'FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl', explanation: 'Iron(III) ions react with hydroxide ions to form insoluble iron(III) hydroxide.' },
+    { first: 'Calcium chloride', second: 'Sodium carbonate', name: 'Calcium carbonate precipitation', type: 'precipitate', observation: 'A white precipitate forms.', equation: 'CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl', explanation: 'Calcium ions and carbonate ions form insoluble calcium carbonate.' },
+    { first: 'Hydrochloric acid', second: 'Sodium bicarbonate', name: 'Acid and bicarbonate gas formation', type: 'gas', observation: 'Gas bubbles are produced.', equation: 'HCl + NaHCO₃ → NaCl + H₂O + CO₂↑', explanation: 'The reaction releases carbon dioxide gas, which appears as bubbles.' },
+    { first: 'Hydrochloric acid', second: 'Sodium hydroxide', name: 'Simplified acid-base neutralization', type: 'temperature-rise', observation: 'A subtle temperature rise is indicated; no precipitate or gas forms.', equation: 'HCl + NaOH → NaCl + H₂O', explanation: 'Hydrochloric acid and sodium hydroxide neutralize each other to form water and sodium chloride.' },
   ] as const
 
   for (const equipment of ['Beaker', 'Test tube']) {

@@ -179,9 +179,11 @@ h3 { font-size: 14px; font-weight: 600; }
   overflow: hidden;
   border: 1px solid #d6dfd3;
   border-radius: var(--radius-panel);
-  background: var(--color-bench);
-  background-image: linear-gradient(rgb(128 148 125 / 6%) 1px, transparent 1px), linear-gradient(90deg, rgb(128 148 125 / 6%) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-color: var(--color-bench);
+  /* Lit tabletop: soft light pool, the measuring grid and a gentle edge falloff. */
+  background-image: radial-gradient(ellipse at 50% 28%, rgb(255 254 250 / 72%) 0%, rgb(255 254 250 / 0%) 68%), linear-gradient(rgb(128 148 125 / 6%) 1px, transparent 1px), linear-gradient(90deg, rgb(128 148 125 / 6%) 1px, transparent 1px), linear-gradient(180deg, #eef0e8, #e1e5da);
+  background-size: auto, 48px 48px, 48px 48px, auto;
+  box-shadow: inset 0 1px 0 #fffefa, inset 0 -18px 28px rgb(110 134 112 / 12%);
 }
 .workspace-empty { max-width: 380px; padding: var(--space-6); text-align: center; }
 .workspace-emblem {
@@ -257,12 +259,12 @@ h3 { font-size: 14px; font-weight: 600; }
 }
 .workspace-equipment { position: absolute; z-index: 1; cursor: grab; touch-action: none; user-select: none; }
 /* Enlarge only the bench drawing; preserve the button's interaction footprint. */
-.workspace-equipment > .equipment-visual { transform: scale(1.2); transform-origin: center; }
-.workspace-equipment:hover > .equipment-visual { filter: drop-shadow(0 0 2px rgb(35 102 83 / 15%)); }
+.workspace-equipment > .equipment-visual { transform: scale(1.2); transform-origin: center; filter: drop-shadow(0 3px 3px rgb(38 62 56 / 14%)); }
+.workspace-equipment:hover > .equipment-visual { filter: drop-shadow(0 0 2px rgb(35 102 83 / 15%)) drop-shadow(0 3px 3px rgb(38 62 56 / 14%)); }
 .workspace-equipment.is-selected { z-index: 2; }
 /* Follow the drawing's silhouette rather than frame the whole button and label. */
 .workspace-equipment.is-selected > .equipment-visual {
-  filter: drop-shadow(0 0 2px rgb(35 102 83 / 30%));
+  filter: drop-shadow(0 0 2px rgb(35 102 83 / 30%)) drop-shadow(0 3px 3px rgb(38 62 56 / 14%));
 }
 .workspace-equipment.is-moving { cursor: grabbing; }
 /* Focus stays above a different selection within the bench's isolated stack. */
@@ -429,6 +431,8 @@ h3 { font-size: 14px; font-weight: 600; }
 .lamp-details .action-button { margin-top: var(--space-3); }
 .heating-status { margin: var(--space-3) 0; font-size: 13px; line-height: 1.6; }
 .heating-status .is-heating { color: #80541c; font-weight: 600; }
+.heat-progress { height: 8px; margin: var(--space-2) 0; border-radius: 999px; background: #eadfca; overflow: hidden; }
+.heat-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e7b25c, #c9742a); transition: width 400ms linear; }
 
 /* Experiment typography stays local; shared detail-dialog styles remain intact. */
 .lab-observations > .experiment-tabpanel .container-details { padding-top: var(--space-4); }
@@ -671,4 +675,12 @@ h3 { font-size: 14px; font-weight: 600; }
   .surface-deposit.is-developing { animation: none; opacity: 0.55; }
   .displacement-liquid[data-stage='initial'] { fill: var(--solution-initial); }
   .surface-deposit[data-stage='initial'] { opacity: 0; }
+}
+
+/* Short landscape: keep the vessel beside the explanation instead of scrolled out of view. */
+@media (max-height: 520px) and (min-width: 701px) {
+  .sample-detail-body { padding: var(--space-4) var(--space-5); }
+  .sample-detail-content { align-items: start; margin-top: var(--space-3); }
+  .sample-detail-visual { position: sticky; top: var(--space-2); }
+  .sample-detail-visual .equipment-visual { height: clamp(160px, 52svh, 260px); }
 }

@@ -7,7 +7,7 @@ const portions = (ids: readonly string[], quantity = 1) => ids.map((id) => ({ ch
 describe('R9 registered zinc displacement', () => {
   it('adds only zinc to the selectable catalog, keeping products informational', () => {
     expect(findChemical('zinc')).toMatchObject({ name: 'Zinc', formula: 'Zn', state: 'solid' })
-    expect(chemicals).toHaveLength(13)
+    expect(chemicals).toHaveLength(15)
     expect(findChemical('copper-metal')).toBeUndefined()
     expect(findChemical('zinc-sulfate')).toBeUndefined()
   })

@@ -310,7 +310,7 @@ describe('runtime localization without laboratory changes', () => {
     switchTo('en')
     expect(live.mock.calls.at(-1)?.[0][0]?.reactionResult).toBe(result)
     expect(evaluate).toHaveBeenCalledTimes(evaluations)
-    expect(screen.getByRole('region', { name: 'Reaction equation' })).toHaveTextContent('Cu2CO3(OH)2 → 2CuO + CO2↑ + H2O')
+    expect(screen.getByRole('region', { name: 'Reaction equation' })).toHaveTextContent('Cu₂CO₃(OH)₂ → 2CuO + CO₂↑ + H₂O')
     expect(sample).toHaveAttribute('aria-pressed', 'true')
   })
 })

@@ -126,7 +126,7 @@ describe('M8 accessible laboratory feedback', () => {
     equation.focus()
     fireEvent.keyDown(equation, { key: 'ArrowRight' })
     expect(equation).toHaveFocus()
-    expect(equation).toHaveTextContent('AgNO3 + NaCl → AgCl↓ + NaNO3')
+    expect(equation).toHaveTextContent('AgNO₃ + NaCl → AgCl↓ + NaNO₃')
     expect(screen.getByRole('button', { name: 'Beaker 1' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('status', { name: 'Mix result' })).toHaveTextContent('Silver chloride precipitation')
   })

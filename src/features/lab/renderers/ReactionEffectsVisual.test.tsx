@@ -70,7 +70,7 @@ describe('semantic reaction presentation', () => {
   it.each([
     ['white', '#fffefa'], ['blue', '#478ecb'], ['reddish-brown', '#a85a3a'],
   ] as const)('renders %s precipitate solely from its effect, with visible particles', (color, fill) => {
-    const effect = { id: 'sample-precipitate', type: 'precipitate', color } as const
+    const effect = { id: 'sample-precipitate', type: 'precipitate', color, texture: 'powdery' } as const
     const { container } = render(<svg><ReactionEffectsVisual effects={[effect]} layout={layout} /></svg>)
     const visual = container.querySelector('[data-reaction-effect="precipitate"]')
     expect(visual).toHaveAttribute('fill', fill)
@@ -101,7 +101,7 @@ describe('semantic reaction presentation', () => {
   })
 
   it.each(['beaker', 'test-tube'] as const)('clips effects inside the %s and preserves independent SVG IDs', (equipmentType) => {
-    const reactionResult = result([{ id: 'effect', type: 'precipitate', color: 'blue' }])
+    const reactionResult = result([{ id: 'effect', type: 'precipitate', color: 'blue', texture: 'gelatinous' }])
     const { container } = render(<>
       <EquipmentVisual equipmentType={equipmentType} reactionResult={reactionResult} />
       <EquipmentVisual equipmentType={equipmentType} reactionResult={reactionResult} />
@@ -124,7 +124,7 @@ describe('semantic reaction presentation', () => {
   it('removes effects when a result is invalidated and preserves initial contents for no reaction', () => {
     const contents = [{ chemicalId: 'copper-sulfate', quantity: 1 }] as const
     const { container, rerender } = render(<EquipmentVisual equipmentType="beaker" contents={contents}
-      reactionResult={result([{ id: 'effect', type: 'precipitate', color: 'blue' }])} />)
+      reactionResult={result([{ id: 'effect', type: 'precipitate', color: 'blue', texture: 'gelatinous' }])} />)
     expect(container.querySelector('[data-reaction-effect]')).toBeInTheDocument()
     rerender(<EquipmentVisual equipmentType="beaker" contents={contents} reactionResult={null} />)
     expect(container.querySelector('[data-reaction-effect]')).not.toBeInTheDocument()
@@ -154,7 +154,7 @@ describe('semantic reaction presentation', () => {
         expect(cy + rise).toBeCloseTo(top + 2)
       }
       rerender(<EquipmentVisual equipmentType={equipmentType} contents={contents}
-        reactionResult={result([{ id: 'solid', type: 'precipitate', color: 'white' }])} />)
+        reactionResult={result([{ id: 'solid', type: 'precipitate', color: 'white', texture: 'powdery' }])} />)
       expect(container.querySelector('.precipitate-cloud rect')).toHaveAttribute('y', String(top))
       expect(container.querySelector('.precipitate-bed')).toBeInTheDocument()
       expect(container.querySelector('.reaction-bubble')).not.toBeInTheDocument()

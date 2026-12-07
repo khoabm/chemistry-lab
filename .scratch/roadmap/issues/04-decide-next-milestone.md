@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Đưa M13 vào main)
 
-**Status:** Open: cần quyết định của user (HITL). Chưa thực hiện.
+**Status:** Done (2026-12-07): bỏ qua M12; M13 coi là closed; việc tiếp theo liên quan sẽ mở nhánh mới. Mốc đánh số kế tiếp chưa được chọn.
 
 - [ ] Hỏi user từng điểm và ghi câu trả lời kèm lý do
 - [ ] Cập nhật Decisions so far trong docs/ROADMAP.md

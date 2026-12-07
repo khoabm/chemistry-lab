@@ -3,6 +3,7 @@ import type { ReactionEffect } from '../../../simulation/reactions/types'
 import type { ContentsLayout } from './contentsPresentation'
 import { effectDurationMs } from './reactionDynamics'
 import { immersedZincSites } from './solidSampleGeometry'
+import { bubbleCount } from './bubbleLayout'
 
 export function ImmersedGasVisual({ effect, layout }: {
   effect: Extract<ReactionEffect, { context: 'immersed-solid' }>
@@ -14,8 +15,8 @@ export function ImmersedGasVisual({ effect, layout }: {
   return <g className="reaction-gas is-immersed-gas" data-reaction-effect="gas" data-gas-context={effect.context}
     data-gas-intensity={effect.intensity} data-source-substrate={effect.substrate} pointerEvents="none"
     style={{ '--effect-duration': `${effectDurationMs.gas}ms` } as CSSProperties}>
-    {(effect.intensity === 'low' ? sites.slice(0, 3) : sites).map((site, i) => <g key={i}
-      style={{ '--bubble-delay': `${i * 0.17}s`, '--bubble-duration': `${2.2 + i % 3 * 0.35}s` } as CSSProperties}>
+    {Array.from({ length: bubbleCount('immersed', effect.intensity) }, (_, i) => ({ site: sites[i % sites.length]!, i })).map(({ site, i }) => <g key={i}
+      style={{ '--bubble-delay': `${i * 0.17 + Math.floor(i / sites.length) * 0.9}s`, '--bubble-duration': `${2.2 + i % 3 * 0.35}s` } as CSSProperties}>
       <g className="reaction-bubble" data-origin-x={site.anchorX} data-origin-y={site.anchorY}
         style={{ '--bubble-rise': `${layout.surface + site.radius - site.y}px`, '--bubble-sway': '0px' } as CSSProperties}>
         <circle cx={site.x} cy={site.y} r={site.radius} fill="#fffefa" fillOpacity="0.25" stroke="#628794" strokeWidth="0.65" />

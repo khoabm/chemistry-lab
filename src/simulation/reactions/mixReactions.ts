@@ -10,7 +10,7 @@ export const mixReactions: readonly ReactionDefinition[] = [
       { id: 'silver-chloride', name: 'Silver chloride', formula: 'AgCl' },
       { id: 'sodium-nitrate', name: 'Sodium nitrate', formula: 'NaNO3' },
     ],
-    effects: [{ id: 'r1-precipitate', type: 'precipitate', color: 'white' }],
+    effects: [{ id: 'r1-precipitate', type: 'precipitate', color: 'white', texture: 'curdy' }],
     observation: 'Silver ions and chloride ions form insoluble silver chloride, producing a white precipitate.',
   },
   {
@@ -21,7 +21,7 @@ export const mixReactions: readonly ReactionDefinition[] = [
       { id: 'copper-hydroxide', name: 'Copper(II) hydroxide', formula: 'Cu(OH)2' },
       { id: 'sodium-sulfate', name: 'Sodium sulfate', formula: 'Na2SO4' },
     ],
-    effects: [{ id: 'r2-precipitate', type: 'precipitate', color: 'blue' }],
+    effects: [{ id: 'r2-precipitate', type: 'precipitate', color: 'blue', texture: 'gelatinous' }],
     observation: 'Copper(II) ions react with hydroxide ions to form insoluble copper(II) hydroxide.',
   },
   {
@@ -32,7 +32,7 @@ export const mixReactions: readonly ReactionDefinition[] = [
       { id: 'iron-hydroxide', name: 'Iron(III) hydroxide', formula: 'Fe(OH)3' },
       { id: 'sodium-chloride', name: 'Sodium chloride', formula: 'NaCl' },
     ],
-    effects: [{ id: 'r3-precipitate', type: 'precipitate', color: 'reddish-brown' }],
+    effects: [{ id: 'r3-precipitate', type: 'precipitate', color: 'reddish-brown', texture: 'flocculent' }],
     observation: 'Iron(III) ions react with hydroxide ions to form insoluble iron(III) hydroxide.',
   },
   {
@@ -43,7 +43,7 @@ export const mixReactions: readonly ReactionDefinition[] = [
       { id: 'calcium-carbonate', name: 'Calcium carbonate', formula: 'CaCO3' },
       { id: 'sodium-chloride', name: 'Sodium chloride', formula: 'NaCl' },
     ],
-    effects: [{ id: 'r4-precipitate', type: 'precipitate', color: 'white' }],
+    effects: [{ id: 'r4-precipitate', type: 'precipitate', color: 'white', texture: 'powdery' }],
     observation: 'Calcium ions and carbonate ions form insoluble calcium carbonate.',
   },
   {
@@ -91,5 +91,33 @@ export const mixReactions: readonly ReactionDefinition[] = [
     ],
     effects: [{ id: 'r10-hydrogen', type: 'gas', intensity: 'medium', context: 'immersed-solid', substrate: 'zinc' }],
     observation: 'Hydrogen bubbles form at immersed zinc as it reacts with hydrochloric acid, producing zinc chloride solution. Real contact can initiate this exothermic reaction without stirring; Mix starts the compressed illustration. Its finite ending does not prove complete consumption. No numerical temperature, gas yield or zinc loss is modeled.',
+  },
+  {
+    id: 'R11', name: 'Litmus in acid', trigger: 'mix',
+    reactants: ['litmus', 'hydrochloric-acid'], equation: 'Litmus (purple) + HCl → litmus (red)',
+    products: [],
+    effects: [{ id: 'r11-indicator', type: 'solution-color-change', from: 'litmus-purple', to: 'litmus-red' }],
+    observation: 'Litmus solution turns red in an acid such as hydrochloric acid. This is a simplified indicator demonstration, not a pH measurement.',
+  },
+  {
+    id: 'R12', name: 'Litmus in base', trigger: 'mix',
+    reactants: ['litmus', 'sodium-hydroxide'], equation: 'Litmus (purple) + NaOH → litmus (blue)',
+    products: [],
+    effects: [{ id: 'r12-indicator', type: 'solution-color-change', from: 'litmus-purple', to: 'litmus-blue' }],
+    observation: 'Litmus solution turns blue in a base such as sodium hydroxide. This is a simplified indicator demonstration, not a pH measurement.',
+  },
+  {
+    id: 'R13', name: 'Phenolphthalein in base', trigger: 'mix',
+    reactants: ['phenolphthalein', 'sodium-hydroxide'], equation: 'Phenolphthalein (colorless) + NaOH → phenolphthalein (pink)',
+    products: [],
+    effects: [{ id: 'r13-indicator', type: 'solution-color-change', from: 'colorless', to: 'pink' }],
+    observation: 'Phenolphthalein is colorless in acid or neutral solution and turns pink in a base such as sodium hydroxide. This is a simplified indicator demonstration, not a pH measurement.',
+  },
+  {
+    id: 'R14', name: 'Phenolphthalein in sodium carbonate', trigger: 'mix',
+    reactants: ['phenolphthalein', 'sodium-carbonate'], equation: 'Phenolphthalein (colorless) + Na2CO3 → phenolphthalein (pink)',
+    products: [],
+    effects: [{ id: 'r14-indicator', type: 'solution-color-change', from: 'colorless', to: 'pink' }],
+    observation: 'Sodium carbonate solution is basic, so phenolphthalein turns pink. This is a simplified indicator demonstration, not a pH measurement.',
   },
 ]

@@ -6,6 +6,7 @@ import { chemicals } from '../../../simulation/chemicals/catalog'
 import { mixReactions } from '../../../simulation/reactions/mixReactions'
 import { heatReactions } from '../../../simulation/reactions/heatReactions'
 import { evaluateReaction } from '../../../simulation/engine/evaluateReaction'
+import { formatFormula } from '../renderers/chemicalNotation'
 
 describe('M7 teaching workflow', () => {
   it('lets learners open and close Help without changing their experiment', () => {
@@ -64,7 +65,7 @@ describe('M7 teaching workflow', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Add Sodium chloride' }))
     fireEvent.click(screen.getByRole('button', { name: 'Mix' }))
     expect(screen.queryByText(/Sample ready/)).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Silver chloride precipitation.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Silver chloride precipitation' })).toBeInTheDocument()
   })
 
   it('explains qualitative Dropper transfer without treating the tool as a mixing container', () => {
@@ -108,12 +109,15 @@ describe('M7 educational result presentation', () => {
     const result = evaluateReaction({ contents: rule.reactants.map((chemicalId) => ({ chemicalId, quantity: 1 })), trigger: rule.trigger })
     if (result.status !== 'reaction') throw new Error('Expected registered reaction')
     render(<ReactionObservation result={result} />)
-    expect(screen.getByRole('heading', { name: `${result.name}.` })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: result.name })).toBeInTheDocument()
     expect(screen.queryByText('Reaction identified:')).not.toBeInTheDocument()
-    expect(screen.getByText(result.equation)).toBeInTheDocument()
+    expect(screen.getByText(formatFormula(result.equation))).toBeInTheDocument()
     expect(screen.getByText(result.observation)).toBeInTheDocument()
-    const products = screen.getByText('Products').nextElementSibling
-    for (const product of result.products) expect(products).toHaveTextContent(`${product.name} (${product.formula})`)
+    if (result.products.length === 0) expect(screen.queryByText('Products')).not.toBeInTheDocument()
+    else {
+      const products = screen.getByText('Products').nextElementSibling
+      for (const product of result.products) expect(products).toHaveTextContent(`${product.name} (${formatFormula(product.formula)})`)
+    }
     if (result.effects.some((effect) => effect.type === 'precipitate')) expect(screen.getByText(/↓ marks a precipitate/)).toBeInTheDocument()
     if (result.effects.some((effect) => effect.type === 'gas')) expect(screen.getByText(/↑ marks gas/)).toBeInTheDocument()
   })
@@ -133,7 +137,7 @@ describe('M7 educational result presentation', () => {
     const result = evaluateReaction({ contents: [{ chemicalId: 'copper-carbonate', quantity: 1 }], trigger: 'heat' })
     if (result.status !== 'reaction') throw new Error('Expected heat reaction')
     render(<ReactionObservation result={{ ...result, name: 'Provided sample result', observation: 'Provided explanation', products: [{ id: 'example', name: 'Provided product', formula: 'Example' }] }} />)
-    expect(screen.getByRole('heading', { name: 'Provided sample result.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Provided sample result' })).toBeInTheDocument()
     expect(screen.getByText('Provided explanation')).toBeInTheDocument()
     expect(screen.getByText('Provided product (Example)')).toBeInTheDocument()
     expect(screen.queryByText('Copper(II) oxide (CuO)')).not.toBeInTheDocument()

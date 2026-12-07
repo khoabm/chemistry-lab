@@ -8,6 +8,7 @@ import type { EquipmentType } from '../../../types/equipment'
 import { EquipmentVisual } from './EquipmentVisual'
 import { ChemicalSwatch } from './ChemicalSwatch'
 import { HeatingStatus } from './HeatingStatus'
+import { heatProgress } from '../../../simulation/thermal/progress'
 import { isCompletedHeatReaction } from '../../../simulation/reactions/types'
 import type { ReactionPresentation } from '../renderers/reactionDynamics'
 import type { ReactNode } from 'react'
@@ -44,7 +45,7 @@ export function ContainerDetails({ container, equipmentType, onClear, onRemoveCh
       <p className="visually-hidden" role="status" aria-label={t('sample.contentsStatus')} aria-live={contentsLive} aria-atomic="true">
         {contentsSummary ? t('sample.selectedSummary', { contents: contentsSummary }) : t('sample.emptySummary')}
       </p>
-      <HeatingStatus state={container.heatingState} evaluation={container.heatEvaluation}
+      <HeatingStatus state={container.heatingState} evaluation={container.heatEvaluation} progress={heatProgress(container.thermal)}
         lifted={lifted} water={water}
         showInactive={isCompletedHeatReaction(container.reactionResult)} />
       {container.contents.length === 0 ? <p className="empty-caption">{t('sample.empty')}</p> : (

@@ -749,3 +749,23 @@ B2 approved on 2026-10-22; see `ADVANCED_2D_EXTENSION.md` and `../plans/m13-adva
 One medium `gas` effect has `context: 'immersed-solid'` and required substrate `zinc`. Bubbles arise at immersed zinc contours, not across arbitrary liquid, from a heated dry solid, or as boiling. Keep visible gray zinc and colorless schematic solution after the finite illustration; no erosion, copper, precipitate, complete-consumption claim or inventory conversion. Real contact can initiate reaction without stirring; Mix starts the compressed demonstration.
 
 The nominal 8000ms illustration is not measured kinetics or gas yield. R10 has no numerical thermal profile/energy budget; attached thermometers remain unavailable for this unsupported mixture. Hydrogen is flammable; ignition and heating safety are not simulated. Existing lamps do not start, extend or ignite R10. C1 dissolution and C2 R8 condensation remain deferred; R1–R9 and physical water boiling keep their approved contracts.
+
+## 2D polish (2026-12-07) — Authorized indicator demonstrations (R11–R14) and precipitate texture
+
+User-approved after the 2D reaction acceptance review (`docs/reviews/2d-reaction-ui-review-2026-12-07.md`).
+
+**Catalog additions** (selectable liquids, no numerical pH): `litmus` (Litmus solution, purple) and `phenolphthalein` (C₂₀H₁₄O₄ solution, colorless).
+
+**Registered Mix reactions** — exact two-substance sets, order independent, one `solution-color-change` effect each, no products, no heat behavior:
+
+| ID | Substances | Result |
+| --- | --- | --- |
+| R11 | litmus + hydrochloric-acid | purple → red |
+| R12 | litmus + sodium-hydroxide | purple → blue |
+| R13 | phenolphthalein + sodium-hydroxide | colorless → pink |
+| R14 | phenolphthalein + sodium-carbonate | colorless → pink (basic salt solution) |
+
+Limits: indicator colors are simplified teaching states, not a pH measurement. Phenolphthalein with an acid, an indicator with a neutral salt, any heat trigger and any three-substance mixture (for example indicator + acid + base to watch neutralization) have **no registered reaction**: the engine still matches exact sets only. `SolutionColor` extends the existing R9 values (`blue`, `paler-blue`).
+
+**Precipitate texture** (semantic data owned by simulation, drawn by presentation): R1 `curdy` (AgCl), R2 `gelatinous` (Cu(OH)₂), R3 `flocculent` (Fe(OH)₃), R4 `powdery` (CaCO₃). Texture changes presentation only; no chemistry rule, color or trigger changed.
+

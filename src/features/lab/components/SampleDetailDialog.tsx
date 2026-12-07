@@ -7,6 +7,7 @@ import type { EquipmentType } from '../../../types/equipment'
 import { EquipmentVisual } from './EquipmentVisual'
 import { ReactionObservation } from './ReactionObservation'
 import { HeatingStatus } from './HeatingStatus'
+import { heatProgress } from '../../../simulation/thermal/progress'
 import type { ReactionPresentation } from '../renderers/reactionDynamics'
 import { useReactionReplay } from '../hooks/useReactionReplay'
 import { isCompletedHeatReaction } from '../../../simulation/reactions/types'
@@ -90,7 +91,7 @@ export function SampleDetailDialog({ container, equipmentType, onDismiss, presen
           </div>}
         </div>
         <div>
-          <HeatingStatus state={container.heatingState} evaluation={container.heatEvaluation} water={water}
+          <HeatingStatus state={container.heatingState} evaluation={container.heatEvaluation} progress={heatProgress(container.thermal)} water={water}
             showInactive={isCompletedHeatReaction(container.reactionResult)} />
           {container.reactionResult ? <ReactionObservation result={container.reactionResult} />
             : <p className="empty-caption">{t('dialog.starting')}</p>}

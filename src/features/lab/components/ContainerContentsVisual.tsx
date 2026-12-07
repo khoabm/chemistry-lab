@@ -1,19 +1,20 @@
 import { useId, type CSSProperties } from 'react'
-import type { ContentsLayout } from '../renderers/contentsPresentation'
+import { blendLiquidColors, type ContentsLayout } from '../renderers/contentsPresentation'
 import type { ReactionEffect } from '../../../simulation/reactions/types'
 import { zincGranules } from '../renderers/solidSampleGeometry'
 import { SurfaceDepositVisual } from '../renderers/SurfaceDepositVisual'
-import { solutionColors } from '../renderers/reactionPresentation'
+import { solidOutline, solutionColors } from '../renderers/reactionPresentation'
 import { completedPresentation, effectDurationMs, effectIsActive, type ReactionPresentation, type ReplayStage } from '../renderers/reactionDynamics'
 
-export function ContainerContentsVisual({ layout, reacted = false, solidColor, effects = [], presentation = completedPresentation, replayStage }: { layout: ContentsLayout; reacted?: boolean; solidColor?: string | undefined; effects?: readonly ReactionEffect[]; presentation?: ReactionPresentation; replayStage?: ReplayStage | undefined }) {
+export function ContainerContentsVisual({ layout, reacted = false, mixed = false, solidColor, effects = [], presentation = completedPresentation, replayStage }: { layout: ContentsLayout; reacted?: boolean; mixed?: boolean; solidColor?: string | undefined; effects?: readonly ReactionEffect[]; presentation?: ReactionPresentation; replayStage?: ReplayStage | undefined }) {
   const sheenId = useId()
   const depthId = useId()
   const { liquids, solids, total, height, surface, bottom, x, width } = layout
   if (!reacted && liquids.length === 0 && solids.length === 0) return null
   const reactedLiquid = reacted && !solidColor
+  const mixedColor = mixed && liquids.length > 1 ? blendLiquidColors(liquids) : null
   const hasLiquid = reactedLiquid || liquids.length > 0
-  const surfaceColor = reactedLiquid ? '#d7e9ed' : liquids.at(-1)?.chemical.color
+  const surfaceColor = mixedColor ?? (reactedLiquid ? '#d7e9ed' : liquids.at(-1)?.chemical.color)
   const solution = effects.find((effect) => effect.type === 'solution-color-change')
   const deposit = effects.find((effect) => effect.type === 'surface-deposit')
   const immersedGas = effects.find((effect) => effect.type === 'gas' && effect.context === 'immersed-solid')
@@ -34,7 +35,7 @@ export function ContainerContentsVisual({ layout, reacted = false, solidColor, e
         </linearGradient>
       </defs>
       {/* Separate bands identify starting substances, not physical immiscible layers. */}
-      {reactedLiquid ? <rect className={`reacted-liquid ${liquidClass}`} data-content-state="liquid" x={x} y={surface}
+      {mixedColor ? <rect data-content-state="liquid" x={x} y={surface} width={width} height={height} fill={mixedColor} fillOpacity="0.65" /> : reactedLiquid ? <rect className={`reacted-liquid ${liquidClass}`} data-content-state="liquid" x={x} y={surface}
         data-reaction-effect={solution?.type} data-stage={replayStage} style={liquidStyle}
         width={width} height={height} fill={solution ? solutionColors[solution.to] : immersedGas ? liquids.at(-1)?.chemical.color : '#d7e9ed'} fillOpacity={solution || immersedGas ? '0.65' : '0.55'} /> : liquids.map((sample, index) => {
         const bandHeight = height * (sample.visualQuantity / total)
@@ -57,10 +58,13 @@ export function ContainerContentsVisual({ layout, reacted = false, solidColor, e
           {zincGranules(layout, index).map((granule, i) => <path key={i} d={granule.body} />)}
         </g>
         const base = bottom - index * 7
+        const fill = replayStage === 'initial' ? sample.chemical.color : solidColor ?? sample.chemical.color
+        const outline = solidColor ? solidOutline(fill) : { color: '#62736b', width: 0.4 }
         return <g key={sample.chemicalId} data-content-state="solid" data-reaction-effect={solidColor ? 'solid-color-change' : undefined}
           className={solidColor ? `reacted-solid${effectIsActive('solid-color-change', presentation) ? ' is-transforming' : ''}` : undefined}
           style={solidColor ? { '--initial-solid-color': sample.chemical.color, '--final-solid-color': solidColor, '--effect-duration': `${effectDurationMs['solid-color-change']}ms` } as CSSProperties : undefined}
-          fill={replayStage === 'initial' ? sample.chemical.color : solidColor ?? sample.chemical.color} stroke="#62736b" strokeWidth="0.4">
+          fill={fill} stroke={outline.color} strokeWidth={outline.width}>
+          {solidColor && outline.width > 0.4 && <path className="solid-shade" d={`M${x + 1} ${base}h${width - 2}l-1.2-2.6h${-(width - 4.6)}Z`} fill="#d8d1bf" stroke="none" />}
           <path className="solid-mound" d={`M${x} ${base}l${width * 0.15}-5 ${width * 0.15} 1 ${width * 0.2}-6 ${width * 0.2} 4 ${width * 0.15}-1 ${width * 0.15} 7Z`} />
           {[0.2, 0.4, 0.58, 0.76].map((offset, grain) => <path key={offset} className="solid-grain"
             d={`M${x + width * offset} ${base - 3 - grain % 2}l1-2 2 1-1 2Z`} />)}

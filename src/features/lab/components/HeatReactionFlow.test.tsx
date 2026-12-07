@@ -33,8 +33,8 @@ function heat(name = 'Beaker', chemical = 'Basic copper(II) carbonate') {
   return { lamp, sample }
 }
 const reactions = [
-  { chemical: 'Basic copper(II) carbonate', color: '#303330', name: 'Thermal decomposition of copper carbonate', equation: 'Cu2CO3(OH)2 → 2CuO + CO2↑ + H2O', gas: true },
-  { chemical: 'Copper(II) sulfate pentahydrate', color: '#f2eee4', name: 'Dehydration of copper sulfate pentahydrate', equation: 'CuSO4·5H2O → CuSO4 + 5H2O', gas: false },
+  { chemical: 'Basic copper(II) carbonate', color: '#303330', name: 'Thermal decomposition of copper carbonate', equation: 'Cu₂CO₃(OH)₂ → 2CuO + CO₂↑ + H₂O', gas: true },
+  { chemical: 'Copper(II) sulfate pentahydrate', color: '#f2eee4', name: 'Dehydration of copper sulfate pentahydrate', equation: 'CuSO₄·5H₂O → CuSO₄ + 5H₂O', gas: false },
 ] as const
 
 describe('temperature-qualified laboratory Heat flow', () => {

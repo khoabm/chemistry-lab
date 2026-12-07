@@ -15,7 +15,7 @@ describe('R10 registered metal–acid demonstration', () => {
     expect(evaluateReaction({ contents: [contents[0]!, { ...contents[1]!, quantity: 8 }], trigger: 'mix' })).toEqual(result)
     expect(evaluateReaction({ contents: [...contents, contents[0]!], trigger: 'mix' })).toEqual(result)
     expect(contents).toEqual(portions(['zinc', 'hydrochloric-acid']))
-    expect(chemicals).toHaveLength(13)
+    expect(chemicals).toHaveLength(15)
     expect(findChemical('hydrogen')).toBeUndefined()
     expect(findChemical('zinc-chloride')).toBeUndefined()
   })
