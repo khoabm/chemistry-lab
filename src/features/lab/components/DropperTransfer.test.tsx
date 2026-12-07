@@ -37,7 +37,7 @@ describe('M11 dropper workflow', () => {
     expect(screen.getByRole('list', { name: 'Container contents' })).toHaveTextContent('1 unit · Solution')
     click('Dropper 1')
     choose('Language', 'vi')
-    expect(screen.getByRole('status', { name: 'Mẫu trong ống nhỏ giọt' })).toHaveTextContent('HCl · Hydrochloric acid')
+    expect(screen.getByRole('status', { name: 'Mẫu trong ống nhỏ giọt' })).toHaveTextContent('HCl · Axit clohiđric')
     expect(screen.getByRole('status', { name: 'Mẫu trong ống nhỏ giọt' })).toHaveAttribute('aria-live', 'off')
     choose('Nhỏ vào', 'equipment-2'); click('Nhỏ mẫu')
     expect(screen.getByRole('status', { name: 'Mẫu trong ống nhỏ giọt' })).toHaveTextContent('Ống nhỏ giọt trống')
@@ -50,7 +50,7 @@ describe('M11 dropper workflow', () => {
     // StrictMode invokes the pure reducer twice for this single explicit action.
     expect(evaluate).toHaveBeenCalledTimes(2)
     for (const [input] of evaluate.mock.calls) expect(input.trigger).toBe('mix')
-    expect(screen.getByRole('status', { name: 'Kết quả trộn' })).toHaveTextContent('Simplified acid-base neutralization')
+    expect(screen.getByRole('status', { name: 'Kết quả trộn' })).toHaveTextContent('Trung hoà axit–bazơ (đơn giản hoá)')
     click('Ống nhỏ giọt 1')
     click('Đặt lại phòng thí nghiệm')
     expect(screen.queryByRole('button', { name: 'Ống nhỏ giọt 1' })).not.toBeInTheDocument()

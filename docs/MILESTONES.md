@@ -1,16 +1,46 @@
 # Web Chemistry Lab — Development Milestones
 
-## Latest explicitly recorded numbered milestone
+## Latest completed numbered milestone
 
 `M11 — Dropper Transfer & 2D Material Presentation`
 
-The numbered milestone record remains M11 until the user approves a transition.
+The latest completed numbered milestone remains M11; active authorized M13 work is described below.
 This is a **product roadmap label**, not an instruction to checkout branch
 `M11` for every subsequent change. Auxiliary approved work has continued on
 feature branches and merged into `main` (including thermometer, equipment/
 material removal, and Water Boiling V1). Consult local Git history for the
 actual branch and merged state; current feature scope belongs to its approved
 ExecPlan and the relevant specifications.
+
+**M13 — Advanced 2D Phenomena** implementation was explicitly authorized on
+2026-10-21 on branch `M13`, following review of ExecPlan baseline `3f7488c`.
+Scope: one zinc/CuSO4 displacement (R9), solution fading and surface deposition,
+finite shared rendering/Replay and regression/browser validation. See
+`plans/m13-advanced-2d-phenomena.md` and `docs/ADVANCED_2D_PHENOMENA.md`.
+This records active authorization, not completion, merge, release or advancement
+beyond M13. M11 remains the latest completed numbered milestone recorded above.
+
+**M13 extension — comprehensive 2D phenomena** was directionally approved on
+2026-10-22 as a continuation of the already QA-reviewed R9 work. A dedicated
+branch `M13-advanced-2d-extension` preserves that baseline and scopes staged
+development: metal–acid localized gas (R10), with independent
+physical dissolution and R8 condensation assessments, followed by final 2D
+acceptance. See `docs/ADVANCED_2D_EXTENSION.md`. The extension ExecPlan was reviewed and **B2 R10-only implementation was approved**
+on 2026-10-22; see `docs/ADVANCED_2D_EXTENSION.md` and
+`plans/m13-advanced-2d-extension.md`. C1 dissolution and C2 R8 condensation
+were each explicitly deferred. R10 implementation and local QA are delivered on
+the extension branch, pending independent final review; R8's visual contract and the physical-process engine
+remain unchanged. This does not approve M13 completion or merge. Neither
+M13 nor its extension is declared complete by this roadmap entry.
+
+**Integration update — 2026-12-07:** with explicit user authorization, the M13 R9 baseline and
+the R10 extension (branch `M13-advanced-2d-extension`) are integrated into `main` through a
+reviewed pull request on `khoabm/chemistry-lab`. Local validation on the integrated tree:
+typecheck, 676 tests / 61 files and production build passed; lint is verified by hosted CI
+(local `node_modules` was incomplete). The Browser paint-order recheck recorded in
+`plans/m13-advanced-2d-extension.md` and independent scientific/teacher review remain open,
+C1/C2 stay deferred, and no `M12` milestone exists in the record. Merge does not by itself
+mark M13 complete or advance the numbered milestone label.
 
 Historical milestone branches (`M0`, `M1`, …, `M11`) preserve the earlier
 sequence. Newly approved feature branches need not follow that naming scheme.

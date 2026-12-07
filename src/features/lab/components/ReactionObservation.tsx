@@ -30,11 +30,18 @@ export function ReactionObservation({ result }: { result: ReactionResult | null 
       {result.effects.some((effect) => effect.type === 'temperature-rise') && <div>
         <dt>{t('result.visualCue')}</dt><dd>{t('result.warmingLegend')}</dd>
       </div>}
+      {result.effects.some((effect) => effect.type === 'surface-deposit') && <div>
+        <dt>{t('result.visualCue')}</dt><dd>{t('result.displacementLegend')}</dd>
+      </div>}
       {result.effects.some((effect) => effect.type === 'solid-color-change') && <div>
         <dt>{t('result.heatingNote')}</dt><dd>{t('result.heatLegend')}</dd>
       </div>}
       {result.effects.some((effect) => effect.type === 'gas' && effect.context === 'heated-solid') && <div>
         <dt>{t('result.visualCue')}</dt><dd>{t('result.solidGasLegend')}</dd>
+      </div>}
+      {result.effects.some((effect) => effect.type === 'gas' && effect.context === 'immersed-solid') && <div>
+        <dt>{t('result.visualCue')}</dt><dd>{t('result.immersedGasLegend')}</dd>
+        <dt>{t('result.safety')}</dt><dd>{t('result.hydrogenSafety')}</dd>
       </div>}
     </dl>}
   </div>
