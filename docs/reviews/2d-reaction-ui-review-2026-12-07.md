@@ -85,3 +85,23 @@ Kỳ vọng SGK dựa trên kiến thức hoá học phổ thông Việt Nam, **
 5. **Responsive (F11)** cho Enlarged View ngang thấp.
 6. **Quyết định phạm vi riêng:** giọt ngưng tụ/hơi nước (F8), chất chỉ thị (F9), cháy/nổ có khung an toàn (F7).
 7. Mở một nhánh mới (đúng quyết định của user) cho phần sửa; M13 đã đóng.
+
+## 8. Remediation status (branch `feature/2d-ui-polish`, TDD, 2026-12-07)
+
+| Finding | Status | How it was verified |
+| --- | --- | --- |
+| F1 bench too small/empty | **Partly addressed**: lit tabletop and contact shadows (CSS). Enlarging the drawings was attempted and **reverted**: it couples to mount/thermometer geometry and ~50 pixel-pinned tests. Needs its own coordinated change | CSS contract test; browser screenshot |
+| F2 equation subscripts | Done | unit + component tests (EN/VI); browser |
+| F3 precipitate form/contrast | Done: `texture` per reaction (curdy / gelatinous / flocculent / powdery), clump signatures, outlines | engine, renderer tests; browser screenshots |
+| F4 bubbles/boiling | Done: density scaled by registered intensity | pure-function and DOM-count tests; browser screenshots |
+| F5 heating wait feedback | Done: accessible progress bar from thermal state | pure-function and component tests |
+| F6 R8 final state | Done: strong outline and shaded base for pale solids | component tests; browser screenshot |
+| F7 combustion/explosion | Not done (needs scope and safety framing) | — |
+| F8 condensation/vapor (R7/R8) | Not done (C2 remains deferred) | — |
+| F9 indicators | Done: litmus and phenolphthalein, R11–R14; three-substance mixtures (e.g. indicator + acid + base) remain unsupported | engine, renderer, copy (EN/VI) and flow tests; browser screenshots |
+| F10 liquid blending | Done after "no observable reaction" Mix | unit and component tests; browser screenshot |
+| F11 short-landscape Enlarged View | Done: vessel stays beside the explanation at 844×390 | CSS contract test; browser screenshot |
+| F12 favicon and heading period | Done | static asset and component tests |
+
+Automated: `npm run typecheck`, `npm run lint` and `npm test` (748 tests / 70 files) pass locally. Browser (Chrome via Playwright, English): R1–R5, R9, R10, no-reaction, R8 heat, indicators R11–R13, landscape Enlarged View. **Not re-verified:** Vietnamese indicator visuals in the browser, 390×844 after the changes, reduced-motion, R7 gas in a Beaker, Test tube indicator copy, touch devices and screen readers.
+

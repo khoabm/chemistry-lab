@@ -4,7 +4,7 @@
 
 **Blocked by:** None (04 đã quyết định; làm trên `main` sau khi M13 được merge).
 
-**Status:** report delivered (2026-12-07): docs/reviews/2d-reaction-ui-review-2026-12-07.md. Không sửa code. Phần chưa kiểm chứng được liệt kê trong báo cáo.
+**Status:** report delivered; remediation implemented on feature/2d-ui-polish (see section 8 of the report). F1 (bench scale), F7, F8 remain open.
 
 ## Phạm vi
 - R1–R10 và Water Boiling V1 (sôi vật lý, không phải phản ứng). Cả Beaker và Test tube; bench, close-up và Enlarged View/Replay; EN và VI; desktop 1440×960, 390×844, 844×390.
