@@ -13,6 +13,11 @@ function renderResult(locale: 'en' | 'vi', contents: Parameters<typeof evaluateR
 const portion = (chemicalId: string) => ({ chemicalId, quantity: 1 }) as never
 
 describe('reaction notation presentation', () => {
+  it('shows the reaction name as a heading without a trailing period', () => {
+    renderResult('en', [portion('hydrochloric-acid'), portion('sodium-bicarbonate')])
+    expect(screen.getByRole('heading', { level: 3 }).textContent).toBe('Acid and bicarbonate gas formation')
+  })
+
   it.each(['en', 'vi'] as const)('shows atom counts as subscripts in the equation and products (%s)', (locale) => {
     renderResult(locale, [portion('hydrochloric-acid'), portion('sodium-bicarbonate')])
     expect(screen.getByRole('region', { name: locale === 'en' ? 'Reaction equation' : /Phương trình/ })).toHaveTextContent('HCl + NaHCO₃ → NaCl + H₂O + CO₂↑')
