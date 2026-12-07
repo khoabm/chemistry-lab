@@ -10,7 +10,7 @@ export interface ProductDefinition {
 }
 
 export type ReactionEffect =
-  | { readonly id: string; readonly type: 'precipitate'; readonly color: 'white' | 'blue' | 'reddish-brown' }
+  | { readonly id: string; readonly type: 'precipitate'; readonly color: 'white' | 'blue' | 'reddish-brown'; readonly texture: 'curdy' | 'gelatinous' | 'flocculent' | 'powdery' }
   | { readonly id: string; readonly type: 'gas'; readonly intensity: 'low' | 'medium'; readonly context: 'liquid' | 'heated-solid' }
   | { readonly id: string; readonly type: 'gas'; readonly intensity: 'low' | 'medium'; readonly context: 'immersed-solid'; readonly substrate: ChemicalId }
   | { readonly id: string; readonly type: 'solid-color-change'; readonly color: 'black' | 'pale-white' }

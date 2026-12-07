@@ -10,7 +10,7 @@ export const mixReactions: readonly ReactionDefinition[] = [
       { id: 'silver-chloride', name: 'Silver chloride', formula: 'AgCl' },
       { id: 'sodium-nitrate', name: 'Sodium nitrate', formula: 'NaNO3' },
     ],
-    effects: [{ id: 'r1-precipitate', type: 'precipitate', color: 'white' }],
+    effects: [{ id: 'r1-precipitate', type: 'precipitate', color: 'white', texture: 'curdy' }],
     observation: 'Silver ions and chloride ions form insoluble silver chloride, producing a white precipitate.',
   },
   {
@@ -21,7 +21,7 @@ export const mixReactions: readonly ReactionDefinition[] = [
       { id: 'copper-hydroxide', name: 'Copper(II) hydroxide', formula: 'Cu(OH)2' },
       { id: 'sodium-sulfate', name: 'Sodium sulfate', formula: 'Na2SO4' },
     ],
-    effects: [{ id: 'r2-precipitate', type: 'precipitate', color: 'blue' }],
+    effects: [{ id: 'r2-precipitate', type: 'precipitate', color: 'blue', texture: 'gelatinous' }],
     observation: 'Copper(II) ions react with hydroxide ions to form insoluble copper(II) hydroxide.',
   },
   {
@@ -32,7 +32,7 @@ export const mixReactions: readonly ReactionDefinition[] = [
       { id: 'iron-hydroxide', name: 'Iron(III) hydroxide', formula: 'Fe(OH)3' },
       { id: 'sodium-chloride', name: 'Sodium chloride', formula: 'NaCl' },
     ],
-    effects: [{ id: 'r3-precipitate', type: 'precipitate', color: 'reddish-brown' }],
+    effects: [{ id: 'r3-precipitate', type: 'precipitate', color: 'reddish-brown', texture: 'flocculent' }],
     observation: 'Iron(III) ions react with hydroxide ions to form insoluble iron(III) hydroxide.',
   },
   {
@@ -43,7 +43,7 @@ export const mixReactions: readonly ReactionDefinition[] = [
       { id: 'calcium-carbonate', name: 'Calcium carbonate', formula: 'CaCO3' },
       { id: 'sodium-chloride', name: 'Sodium chloride', formula: 'NaCl' },
     ],
-    effects: [{ id: 'r4-precipitate', type: 'precipitate', color: 'white' }],
+    effects: [{ id: 'r4-precipitate', type: 'precipitate', color: 'white', texture: 'powdery' }],
     observation: 'Calcium ions and carbonate ions form insoluble calcium carbonate.',
   },
   {

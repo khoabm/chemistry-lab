@@ -1,7 +1,7 @@
 import { useId, type CSSProperties } from 'react'
 import type { ReactionEffect } from '../../../simulation/reactions/types'
 import type { ContentsLayout } from './contentsPresentation'
-import { precipitateColors } from './reactionPresentation'
+import { precipitateColors, precipitateStyle } from './reactionPresentation'
 import { completedPresentation, effectDurationMs, effectIsActive, type ReactionPresentation } from './reactionDynamics'
 import { ImmersedGasVisual } from './ImmersedGasVisual'
 
@@ -21,8 +21,8 @@ export function ReactionEffectsVisual({ effects, layout, presentation = complete
         const active = effectIsActive(effect.type, presentation)
         const duration = { '--effect-duration': `${effectDurationMs[effect.type]}ms` } as CSSProperties
         switch (effect.type) {
-          case 'precipitate': return (
-            <g key={effect.id} data-reaction-effect="precipitate" className={`reaction-precipitate${active ? '' : ' is-settled'}`} fill={precipitateColors[effect.color]} style={duration}>
+          case 'precipitate': { const style = precipitateStyle(effect.texture); return (
+            <g key={effect.id} data-reaction-effect="precipitate" data-precipitate-texture={effect.texture} className={`reaction-precipitate${active ? '' : ' is-settled'}`} fill={precipitateColors[effect.color]} style={duration}>
               {active && <g className="precipitate-cloud">
                 <rect x={x} y={surface} width={width} height={height} fillOpacity="0.48" />
                 {flocPositions.slice(0, 6).map((offset, index) => <ellipse key={offset}
@@ -35,12 +35,12 @@ export function ReactionEffectsVisual({ effects, layout, presentation = complete
                 <path className="deposit-texture" d={`M${x + 3} ${bottom - 3}h${width * 0.2}m3 1h${width * 0.15}m3-1h${width * 0.2}`}
                   fill="none" stroke="#62736b" strokeOpacity="0.4" strokeWidth="0.6" />
               </g>
-              {flocPositions.map((offset, index) => <path key={offset} className="precipitate-particle"
-                d={`M${x + 2 + (width - 4) * offset} ${bottom - 5 - index % 3}l-1.4-1 0.5-1.5 1.7-0.4 1.3 1.5-0.7 1.5Z`}
-                stroke="#62736b" strokeOpacity="0.55" strokeWidth="0.4"
+              {flocPositions.slice(0, style.clumps).map((offset, index) => <path key={offset} className="precipitate-particle"
+                d={`M${x + 2 + (width - 4) * offset} ${bottom - 5 - index % 3}l${-0.7 * style.size}${-0.5 * style.size} ${0.25 * style.size}${-0.75 * style.size} ${0.85 * style.size}${-0.2 * style.size} ${0.65 * style.size} ${0.75 * style.size}${-0.35 * style.size} ${0.75 * style.size}Z`}
+                stroke={style.edgeColor} strokeOpacity="0.85" strokeWidth={style.edgeWidth}
                 style={{ '--fall-start': `${-height * (0.45 + index % 3 * 0.1)}px`, '--settle-delay': `${index % 4 * 0.22}s` } as CSSProperties} />)}
             </g>
-          )
+          )}
           case 'gas': return active && (effect.context === 'immersed-solid' ? <ImmersedGasVisual key={effect.id} effect={effect} layout={layout} /> : (
             <g key={effect.id} data-reaction-effect="gas" data-gas-context={effect.context} data-gas-intensity={effect.intensity}
               className={`reaction-gas${effect.context === 'heated-solid' ? ' is-solid-gas' : ''}`} style={duration}>
