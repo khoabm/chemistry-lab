@@ -2,7 +2,7 @@ import { useChemistryCopy } from '../../../localization/chemistry'
 import { useTranslation } from 'react-i18next'
 import { useStatusLive } from '../../../localization/useStatusLive'
 import type { ReactionResult } from '../../../simulation/reactions/types'
-import { describeReactionEffects } from '../renderers/reactionPresentation'
+import { describeReactionEffects, isIndicatorColor } from '../renderers/reactionPresentation'
 import { formatFormula } from '../renderers/chemicalNotation'
 
 export function ReactionObservation({ result }: { result: ReactionResult | null }) {
@@ -30,6 +30,9 @@ export function ReactionObservation({ result }: { result: ReactionResult | null 
       </div>}
       {result.effects.some((effect) => effect.type === 'temperature-rise') && <div>
         <dt>{t('result.visualCue')}</dt><dd>{t('result.warmingLegend')}</dd>
+      </div>}
+      {result.effects.some((effect) => effect.type === 'solution-color-change' && isIndicatorColor(effect.to)) && <div>
+        <dt>{t('result.visualCue')}</dt><dd>{t('result.indicatorLegend')}</dd>
       </div>}
       {result.effects.some((effect) => effect.type === 'surface-deposit') && <div>
         <dt>{t('result.visualCue')}</dt><dd>{t('result.displacementLegend')}</dd>

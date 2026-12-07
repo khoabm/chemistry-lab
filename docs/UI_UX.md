@@ -890,3 +890,15 @@ Provide concise EN/VI generic descriptions and a legend explaining surface depos
 R10 displays hydrogen forming at immersed gray zinc in colorless hydrochloric acid after explicit Mix. Preserve substrate/liquid appearance, independent apparatus hit targets and the common close-up/Enlarged View. Effect overlays ignore pointer input. Bubbles detach upward and stop after the finite illustration; no copper, boiling, vapor, erosion or ignition. Explain contact versus Mix and that finite ending is not proof of complete consumption.
 
 Provide localized EN/VI origin/legend and concise non-operational hydrogen flammability disclosure: ignition and heating safety are not simulated. Keep chemistry English fallback pending teacher review. Mounted/lit lamps do not drive or ignite this demonstration, and unsupported thermometer readings remain unavailable. Preserve keyboard, focus, cancellation and reduced-motion initial/developing/final Replay without changing R9 or the existing modal layout.
+
+## 2D polish (2026-12-07)
+
+- Equations and product formulas show atom counts as subscripts (display only; stored strings and IDs are unchanged).
+- Bubble and boiling density follow the registered intensity; heated-solid gas stays gentler than liquid effervescence.
+- Precipitates differ by declared texture; pale solid products get a stronger outline and a shaded base.
+- After a Mix with no registered reaction, the liquid bands blend into one uniform solution (drawing only).
+- A pending Heat check shows an accessible progress bar (`role="progressbar"`) derived from existing thermal state toward the teaching milestone; it is not a measured temperature.
+- Bench tabletop gets a lit surface and silhouette contact shadows; in short landscape the Enlarged View keeps the vessel sticky beside the explanation.
+- Result headings no longer end with a period; the page declares a favicon.
+- **Deferred (follow-up branch):** enlarging the bench drawings (review finding F1). It couples to mount/thermometer geometry and about fifty pixel-pinned tests, so it needs its own coordinated change.
+

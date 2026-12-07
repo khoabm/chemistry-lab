@@ -113,8 +113,11 @@ describe('M7 educational result presentation', () => {
     expect(screen.queryByText('Reaction identified:')).not.toBeInTheDocument()
     expect(screen.getByText(formatFormula(result.equation))).toBeInTheDocument()
     expect(screen.getByText(result.observation)).toBeInTheDocument()
-    const products = screen.getByText('Products').nextElementSibling
-    for (const product of result.products) expect(products).toHaveTextContent(`${product.name} (${formatFormula(product.formula)})`)
+    if (result.products.length === 0) expect(screen.queryByText('Products')).not.toBeInTheDocument()
+    else {
+      const products = screen.getByText('Products').nextElementSibling
+      for (const product of result.products) expect(products).toHaveTextContent(`${product.name} (${formatFormula(product.formula)})`)
+    }
     if (result.effects.some((effect) => effect.type === 'precipitate')) expect(screen.getByText(/↓ marks a precipitate/)).toBeInTheDocument()
     if (result.effects.some((effect) => effect.type === 'gas')) expect(screen.getByText(/↑ marks gas/)).toBeInTheDocument()
   })

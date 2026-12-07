@@ -275,5 +275,9 @@
   "result.immersedGasLegend": "Hydrogen bubbles rise from the immersed zinc, not from boiling. The remaining gray zinc and finite illustration do not measure consumption.",
   "result.safety": "Demonstration limits",
   "result.hydrogenSafety": "Hydrogen is flammable. Ignition and heating safety are not simulated; this is not a real-laboratory procedure.",
-  "heat.progress": "Progress toward the teaching milestone"
+  "heat.progress": "Progress toward the teaching milestone",
+  "effect.solution.litmus-red": "The litmus solution turns red.",
+  "effect.solution.litmus-blue": "The litmus solution turns blue.",
+  "effect.solution.pink": "The solution turns pink.",
+  "result.indicatorLegend": "Indicator colors illustrate acidic or basic behavior; they are not a pH measurement."
 }

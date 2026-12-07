@@ -46,5 +46,15 @@
   "product.zinc-sulfate": "Kẽm sunfat",
   "product.copper-metal": "Đồng kim loại",
   "product.zinc-chloride": "Kẽm clorua",
-  "product.hydrogen": "Hiđro"
+  "product.hydrogen": "Hiđro",
+  "chemical.litmus": "Dung dịch quỳ tím",
+  "chemical.phenolphthalein": "Dung dịch phenolphtalein",
+  "reaction.R11.name": "Quỳ tím trong axit",
+  "reaction.R11.explanation": "Dung dịch quỳ tím chuyển sang màu đỏ trong môi trường axit như axit clohiđric. Đây là minh hoạ chất chỉ thị đơn giản hoá, không phải phép đo pH.",
+  "reaction.R12.name": "Quỳ tím trong bazơ",
+  "reaction.R12.explanation": "Dung dịch quỳ tím chuyển sang màu xanh trong môi trường bazơ như natri hiđroxit. Đây là minh hoạ chất chỉ thị đơn giản hoá, không phải phép đo pH.",
+  "reaction.R13.name": "Phenolphtalein trong bazơ",
+  "reaction.R13.explanation": "Phenolphtalein không màu trong môi trường axit hoặc trung tính và chuyển sang màu hồng trong bazơ như natri hiđroxit. Đây là minh hoạ chất chỉ thị đơn giản hoá, không phải phép đo pH.",
+  "reaction.R14.name": "Phenolphtalein trong dung dịch natri cacbonat",
+  "reaction.R14.explanation": "Dung dịch natri cacbonat có tính bazơ nên phenolphtalein chuyển sang màu hồng. Đây là minh hoạ chất chỉ thị đơn giản hoá, không phải phép đo pH."
 }

@@ -1,4 +1,4 @@
-import type { ReactionEffect } from '../../../simulation/reactions/types'
+import type { ReactionEffect, SolutionColor } from '../../../simulation/reactions/types'
 import type { TFunction } from 'i18next'
 import { englishI18n } from '../../../i18n'
 
@@ -35,7 +35,13 @@ export function solidOutline(fill: string): { color: string; width: number } {
 }
 
 export const solidProductColors = { black: '#303330', 'pale-white': '#f2eee4' } as const
-export const solutionColors = { blue: '#478ecb', 'paler-blue': '#a1c7d8' } as const
+export const solutionColors = {
+  blue: '#478ecb', 'paler-blue': '#a1c7d8',
+  'litmus-purple': '#9a86c4', 'litmus-red': '#d64b4b', 'litmus-blue': '#4a6fc7',
+  colorless: '#d7e9ed', pink: '#e75fa0',
+} as const satisfies Record<SolutionColor, string>
+
+export const isIndicatorColor = (color: SolutionColor) => color === 'litmus-red' || color === 'litmus-blue' || color === 'pink'
 
 export function describeReactionEffects(effects: readonly ReactionEffect[], t: TFunction<'ui'> = englishI18n.getFixedT('en', 'ui')): string {
   return effects.map((effect) => {
@@ -44,7 +50,7 @@ export function describeReactionEffects(effects: readonly ReactionEffect[], t: T
       case 'gas': return t(effect.context === 'immersed-solid' ? 'effect.gas.immersed' : effect.context === 'heated-solid' ? 'effect.gas.solid' : 'effect.gas.liquid')
       case 'solid-color-change': return t(`effect.solid.${effect.color}`)
       case 'temperature-rise': return t('effect.warming')
-      case 'solution-color-change': return t('effect.solutionFades')
+      case 'solution-color-change': return effect.to === 'litmus-red' || effect.to === 'litmus-blue' || effect.to === 'pink' ? t(`effect.solution.${effect.to}`) : t('effect.solutionFades')
       case 'surface-deposit': return t('effect.surfaceDeposit')
     }
   }).join(' ')

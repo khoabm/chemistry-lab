@@ -12,6 +12,8 @@ export const chemicals = [
   { id: 'copper-sulfate-pentahydrate', name: 'Copper(II) sulfate pentahydrate', formula: 'CuSO₄·5H₂O', state: 'solid', color: '#478ecb' },
   { id: 'water', name: 'Water', formula: 'H₂O', state: 'liquid', color: '#d7e9ed' },
   { id: 'zinc', name: 'Zinc', formula: 'Zn', state: 'solid', color: '#a4aeb2' },
+  { id: 'litmus', name: 'Litmus solution', formula: 'Litmus', state: 'liquid', color: '#9a86c4' },
+  { id: 'phenolphthalein', name: 'Phenolphthalein solution', formula: 'C₂₀H₁₄O₄', state: 'liquid', color: '#d7e9ed' },
 ] as const
 
 export type ChemicalDefinition = (typeof chemicals)[number]

@@ -92,4 +92,32 @@ export const mixReactions: readonly ReactionDefinition[] = [
     effects: [{ id: 'r10-hydrogen', type: 'gas', intensity: 'medium', context: 'immersed-solid', substrate: 'zinc' }],
     observation: 'Hydrogen bubbles form at immersed zinc as it reacts with hydrochloric acid, producing zinc chloride solution. Real contact can initiate this exothermic reaction without stirring; Mix starts the compressed illustration. Its finite ending does not prove complete consumption. No numerical temperature, gas yield or zinc loss is modeled.',
   },
+  {
+    id: 'R11', name: 'Litmus in acid', trigger: 'mix',
+    reactants: ['litmus', 'hydrochloric-acid'], equation: 'Litmus (purple) + HCl → litmus (red)',
+    products: [],
+    effects: [{ id: 'r11-indicator', type: 'solution-color-change', from: 'litmus-purple', to: 'litmus-red' }],
+    observation: 'Litmus solution turns red in an acid such as hydrochloric acid. This is a simplified indicator demonstration, not a pH measurement.',
+  },
+  {
+    id: 'R12', name: 'Litmus in base', trigger: 'mix',
+    reactants: ['litmus', 'sodium-hydroxide'], equation: 'Litmus (purple) + NaOH → litmus (blue)',
+    products: [],
+    effects: [{ id: 'r12-indicator', type: 'solution-color-change', from: 'litmus-purple', to: 'litmus-blue' }],
+    observation: 'Litmus solution turns blue in a base such as sodium hydroxide. This is a simplified indicator demonstration, not a pH measurement.',
+  },
+  {
+    id: 'R13', name: 'Phenolphthalein in base', trigger: 'mix',
+    reactants: ['phenolphthalein', 'sodium-hydroxide'], equation: 'Phenolphthalein (colorless) + NaOH → phenolphthalein (pink)',
+    products: [],
+    effects: [{ id: 'r13-indicator', type: 'solution-color-change', from: 'colorless', to: 'pink' }],
+    observation: 'Phenolphthalein is colorless in acid or neutral solution and turns pink in a base such as sodium hydroxide. This is a simplified indicator demonstration, not a pH measurement.',
+  },
+  {
+    id: 'R14', name: 'Phenolphthalein in sodium carbonate', trigger: 'mix',
+    reactants: ['phenolphthalein', 'sodium-carbonate'], equation: 'Phenolphthalein (colorless) + Na2CO3 → phenolphthalein (pink)',
+    products: [],
+    effects: [{ id: 'r14-indicator', type: 'solution-color-change', from: 'colorless', to: 'pink' }],
+    observation: 'Sodium carbonate solution is basic, so phenolphthalein turns pink. This is a simplified indicator demonstration, not a pH measurement.',
+  },
 ]
