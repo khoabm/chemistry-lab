@@ -42,6 +42,13 @@ typecheck, 676 tests / 61 files and production build passed; lint is verified by
 C1/C2 stay deferred, and no `M12` milestone exists in the record. Merge does not by itself
 mark M13 complete or advance the numbered milestone label.
 
+**User decisions — 2026-12-07:** `M12` is skipped and will not be used. M13 (R9 baseline + R10
+extension) is regarded as **closed**; follow-up work that relates to it starts on a new branch.
+The nominal thermal model (Thermometer B+, Water Boiling V1) is kept unchanged for now, with no
+new science gate. The next open task is a 2D reaction-interface acceptance review (see
+`.scratch/roadmap/issues/09-2d-reaction-ui-acceptance-review.md`); fixes are out of scope until
+the report is reviewed.
+
 Historical milestone branches (`M0`, `M1`, …, `M11`) preserve the earlier
 sequence. Newly approved feature branches need not follow that naming scheme.
 Codex must not advance the numbered milestone, assume feature approval from a

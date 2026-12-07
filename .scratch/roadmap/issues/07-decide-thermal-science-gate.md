@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** Open: cần quyết định của user (HITL). Chưa thực hiện.
+**Status:** Done (2026-12-07): giữ nguyên mô hình nhiệt danh nghĩa, tạm thời không thêm cổng khoa học.
 
 - [ ] Tóm tắt giới hạn hiện tại của mô hình cho user
 - [ ] Quyết định và điều kiện release được ghi lại
