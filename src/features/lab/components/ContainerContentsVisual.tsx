@@ -3,7 +3,7 @@ import type { ContentsLayout } from '../renderers/contentsPresentation'
 import type { ReactionEffect } from '../../../simulation/reactions/types'
 import { zincGranules } from '../renderers/solidSampleGeometry'
 import { SurfaceDepositVisual } from '../renderers/SurfaceDepositVisual'
-import { solutionColors } from '../renderers/reactionPresentation'
+import { solidOutline, solutionColors } from '../renderers/reactionPresentation'
 import { completedPresentation, effectDurationMs, effectIsActive, type ReactionPresentation, type ReplayStage } from '../renderers/reactionDynamics'
 
 export function ContainerContentsVisual({ layout, reacted = false, solidColor, effects = [], presentation = completedPresentation, replayStage }: { layout: ContentsLayout; reacted?: boolean; solidColor?: string | undefined; effects?: readonly ReactionEffect[]; presentation?: ReactionPresentation; replayStage?: ReplayStage | undefined }) {
@@ -57,10 +57,13 @@ export function ContainerContentsVisual({ layout, reacted = false, solidColor, e
           {zincGranules(layout, index).map((granule, i) => <path key={i} d={granule.body} />)}
         </g>
         const base = bottom - index * 7
+        const fill = replayStage === 'initial' ? sample.chemical.color : solidColor ?? sample.chemical.color
+        const outline = solidColor ? solidOutline(fill) : { color: '#62736b', width: 0.4 }
         return <g key={sample.chemicalId} data-content-state="solid" data-reaction-effect={solidColor ? 'solid-color-change' : undefined}
           className={solidColor ? `reacted-solid${effectIsActive('solid-color-change', presentation) ? ' is-transforming' : ''}` : undefined}
           style={solidColor ? { '--initial-solid-color': sample.chemical.color, '--final-solid-color': solidColor, '--effect-duration': `${effectDurationMs['solid-color-change']}ms` } as CSSProperties : undefined}
-          fill={replayStage === 'initial' ? sample.chemical.color : solidColor ?? sample.chemical.color} stroke="#62736b" strokeWidth="0.4">
+          fill={fill} stroke={outline.color} strokeWidth={outline.width}>
+          {solidColor && outline.width > 0.4 && <path className="solid-shade" d={`M${x + 1} ${base}h${width - 2}l-1.2-2.6h${-(width - 4.6)}Z`} fill="#d8d1bf" stroke="none" />}
           <path className="solid-mound" d={`M${x} ${base}l${width * 0.15}-5 ${width * 0.15} 1 ${width * 0.2}-6 ${width * 0.2} 4 ${width * 0.15}-1 ${width * 0.15} 7Z`} />
           {[0.2, 0.4, 0.58, 0.76].map((offset, grain) => <path key={offset} className="solid-grain"
             d={`M${x + width * offset} ${base - 3 - grain % 2}l1-2 2 1-1 2Z`} />)}

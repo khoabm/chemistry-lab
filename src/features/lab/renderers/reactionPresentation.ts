@@ -21,6 +21,19 @@ export function precipitateStyle(texture: PrecipitateTexture) {
   }[texture]
 }
 
+function relativeLuminance(hex: string): number {
+  const channel = (offset: number) => {
+    const value = parseInt(hex.slice(offset, offset + 2), 16) / 255
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5)
+}
+
+// Light solids (for example anhydrous copper sulfate) need a stronger outline to read on the pale bench.
+export function solidOutline(fill: string): { color: string; width: number } {
+  return relativeLuminance(fill) > 0.6 ? { color: '#4f6258', width: 0.9 } : { color: '#62736b', width: 0.4 }
+}
+
 export const solidProductColors = { black: '#303330', 'pale-white': '#f2eee4' } as const
 export const solutionColors = { blue: '#478ecb', 'paler-blue': '#a1c7d8' } as const
 
