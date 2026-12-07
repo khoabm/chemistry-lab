@@ -48,7 +48,7 @@ describe('R10 finite occurrence and replay isolation', () => {
     expect(sample.querySelector('.reaction-gas')).not.toBeInTheDocument()
     click('Mix')
     const count = evaluate.mock.calls.length
-    expect(sample.querySelectorAll('.reaction-bubble')).toHaveLength(6)
+    expect(sample.querySelectorAll('.reaction-bubble')).toHaveLength(12)
     const opener = screen.getByRole('button', { name: 'View reaction' }); opener.focus(); fireEvent.click(opener)
     const dialog = screen.getByRole('dialog'), dialogSvg = dialog.querySelector('svg.equipment-visual')
     expect(within(dialog).getByText(/Hydrogen is flammable/)).toBeInTheDocument()
@@ -62,7 +62,7 @@ describe('R10 finite occurrence and replay isolation', () => {
     expect(dialog.querySelector('[data-substrate="zinc"]')).toBeInTheDocument()
     tick(1000)
     expect(dialog.querySelector('svg.equipment-visual')).toHaveAttribute('data-replay-stage', 'developing')
-    expect(dialog.querySelectorAll('.reaction-bubble')).toHaveLength(6)
+    expect(dialog.querySelectorAll('.reaction-bubble')).toHaveLength(12)
     tick(7000)
     expect(dialog.querySelector('svg.equipment-visual')).toHaveAttribute('data-replay-stage', 'final')
     expect(dialog.querySelector('.reaction-gas')).not.toBeInTheDocument()

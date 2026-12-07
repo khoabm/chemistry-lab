@@ -4,9 +4,10 @@ import type { ContentsLayout } from './contentsPresentation'
 import { precipitateColors, precipitateStyle } from './reactionPresentation'
 import { completedPresentation, effectDurationMs, effectIsActive, type ReactionPresentation } from './reactionDynamics'
 import { ImmersedGasVisual } from './ImmersedGasVisual'
+import { bubbleCount } from './bubbleLayout'
 
 // Fixed patterns keep renders deterministic without introducing particle state.
-const bubblePositions = [0.12, 0.33, 0.67, 0.86, 0.5, 0.22, 0.77, 0.4, 0.6] as const
+const bubblePositions = [0.12, 0.33, 0.67, 0.86, 0.5, 0.22, 0.77, 0.4, 0.6, 0.05, 0.92, 0.28, 0.72, 0.45] as const
 const flocPositions = [0.08, 0.28, 0.52, 0.75, 0.92, 0.18, 0.4, 0.64, 0.84, 0.35, 0.56, 0.7] as const
 
 export function ReactionEffectsVisual({ effects, layout, presentation = completedPresentation }: { effects: readonly ReactionEffect[]; layout: ContentsLayout; presentation?: ReactionPresentation }) {
@@ -44,11 +45,11 @@ export function ReactionEffectsVisual({ effects, layout, presentation = complete
           case 'gas': return active && (effect.context === 'immersed-solid' ? <ImmersedGasVisual key={effect.id} effect={effect} layout={layout} /> : (
             <g key={effect.id} data-reaction-effect="gas" data-gas-context={effect.context} data-gas-intensity={effect.intensity}
               className={`reaction-gas${effect.context === 'heated-solid' ? ' is-solid-gas' : ''}`} style={duration}>
-              {(effect.intensity === 'low' ? bubblePositions.slice(0, 3) : bubblePositions).map((offset, index) => {
+              {bubblePositions.slice(0, bubbleCount(effect.context === 'heated-solid' ? 'heated-solid' : 'liquid', effect.intensity)).map((offset, index) => {
                 const cx = x + 3 + (width - 6) * offset
                 const fromSolid = effect.context === 'heated-solid'
                 const cy = bottom - (fromSolid ? 9 : 4) - index % 3
-                const radius = 1.1 + index % 3 * 0.45
+                const radius = 1.3 + index % 3 * 0.5
                 const timing = { '--bubble-delay': `${-index * 0.47}s`, '--bubble-duration': `${(fromSolid ? 3.6 : 2.2) + index % 3 * 0.35}s` } as CSSProperties
                 return <g key={offset} style={timing}>
                   <g className="reaction-bubble" style={{ '--bubble-rise': `${(solidSample ? bottom - 48 : surface + 2) - cy}px`, '--bubble-sway': `${index % 2 ? 1 : -1}px` } as CSSProperties}>

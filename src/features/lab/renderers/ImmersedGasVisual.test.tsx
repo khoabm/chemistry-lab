@@ -36,14 +36,14 @@ describe('immersed zinc gas composition', () => {
     expect(container.querySelector('[data-immersed-substrate="zinc"]')).toBeInTheDocument()
     const gas = container.querySelector('[data-gas-context="immersed-solid"]')
     expect(gas).toBeInTheDocument()
-    expect(gas?.querySelectorAll('.reaction-bubble')).toHaveLength(6)
+    expect(gas?.querySelectorAll('.reaction-bubble')).toHaveLength(12) // two staggered bubbles from each of the six contour sites
     const layout = getContentsLayout(contents, equipmentType)
     const sites = immersedZincSites(layout, 0)
     for (const [i, bubble] of [...gas!.querySelectorAll<SVGGElement>('.reaction-bubble')].entries()) {
-      expect(Number(bubble.dataset.originX)).toBe(sites[i]!.anchorX)
-      expect(Number(bubble.dataset.originY)).toBe(sites[i]!.anchorY)
+      expect(Number(bubble.dataset.originX)).toBe(sites[i % sites.length]!.anchorX)
+      expect(Number(bubble.dataset.originY)).toBe(sites[i % sites.length]!.anchorY)
       const circle = bubble.querySelector('circle')!
-      expect(Number(circle.getAttribute('cy')) + parseFloat(bubble.style.getPropertyValue('--bubble-rise'))).toBeCloseTo(layout.surface + sites[i]!.radius)
+      expect(Number(circle.getAttribute('cy')) + parseFloat(bubble.style.getPropertyValue('--bubble-rise'))).toBeCloseTo(layout.surface + sites[i % sites.length]!.radius)
     }
     expect([...container.querySelectorAll('[data-substrate="zinc"] > path')].map(p => p.getAttribute('d'))).toEqual(zincGranules(layout).map(g => g.body))
     expect(container.querySelector('.surface-deposit, .reaction-precipitate, .reaction-warmth, .water-boiling-bubble')).not.toBeInTheDocument()

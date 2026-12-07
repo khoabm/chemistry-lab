@@ -14,7 +14,7 @@ describe('dedicated continuous boiling drawing', () => {
     const liquidClip = bubble.parentElement!.parentElement!
     expect(liquid.parentElement).toHaveAttribute('clip-path')
     expect(liquidClip).toHaveAttribute('clip-path')
-    expect(liquid.querySelectorAll('.water-boiling-bubble')).toHaveLength(type === 'beaker' ? 5 : 3)
+    expect(liquid.querySelectorAll('.water-boiling-bubble')).toHaveLength(type === 'beaker' ? 9 : 6)
     const vapor = svg.querySelector('.water-boiling-vapor')!
     expect(vapor.parentElement).not.toHaveAttribute('clip-path')
     expect(vapor).toHaveAttribute('pointer-events', 'none')
