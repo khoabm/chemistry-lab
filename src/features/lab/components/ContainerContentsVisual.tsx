@@ -1,19 +1,20 @@
 import { useId, type CSSProperties } from 'react'
-import type { ContentsLayout } from '../renderers/contentsPresentation'
+import { blendLiquidColors, type ContentsLayout } from '../renderers/contentsPresentation'
 import type { ReactionEffect } from '../../../simulation/reactions/types'
 import { zincGranules } from '../renderers/solidSampleGeometry'
 import { SurfaceDepositVisual } from '../renderers/SurfaceDepositVisual'
 import { solidOutline, solutionColors } from '../renderers/reactionPresentation'
 import { completedPresentation, effectDurationMs, effectIsActive, type ReactionPresentation, type ReplayStage } from '../renderers/reactionDynamics'
 
-export function ContainerContentsVisual({ layout, reacted = false, solidColor, effects = [], presentation = completedPresentation, replayStage }: { layout: ContentsLayout; reacted?: boolean; solidColor?: string | undefined; effects?: readonly ReactionEffect[]; presentation?: ReactionPresentation; replayStage?: ReplayStage | undefined }) {
+export function ContainerContentsVisual({ layout, reacted = false, mixed = false, solidColor, effects = [], presentation = completedPresentation, replayStage }: { layout: ContentsLayout; reacted?: boolean; mixed?: boolean; solidColor?: string | undefined; effects?: readonly ReactionEffect[]; presentation?: ReactionPresentation; replayStage?: ReplayStage | undefined }) {
   const sheenId = useId()
   const depthId = useId()
   const { liquids, solids, total, height, surface, bottom, x, width } = layout
   if (!reacted && liquids.length === 0 && solids.length === 0) return null
   const reactedLiquid = reacted && !solidColor
+  const mixedColor = mixed && liquids.length > 1 ? blendLiquidColors(liquids) : null
   const hasLiquid = reactedLiquid || liquids.length > 0
-  const surfaceColor = reactedLiquid ? '#d7e9ed' : liquids.at(-1)?.chemical.color
+  const surfaceColor = mixedColor ?? (reactedLiquid ? '#d7e9ed' : liquids.at(-1)?.chemical.color)
   const solution = effects.find((effect) => effect.type === 'solution-color-change')
   const deposit = effects.find((effect) => effect.type === 'surface-deposit')
   const immersedGas = effects.find((effect) => effect.type === 'gas' && effect.context === 'immersed-solid')
@@ -34,7 +35,7 @@ export function ContainerContentsVisual({ layout, reacted = false, solidColor, e
         </linearGradient>
       </defs>
       {/* Separate bands identify starting substances, not physical immiscible layers. */}
-      {reactedLiquid ? <rect className={`reacted-liquid ${liquidClass}`} data-content-state="liquid" x={x} y={surface}
+      {mixedColor ? <rect data-content-state="liquid" x={x} y={surface} width={width} height={height} fill={mixedColor} fillOpacity="0.65" /> : reactedLiquid ? <rect className={`reacted-liquid ${liquidClass}`} data-content-state="liquid" x={x} y={surface}
         data-reaction-effect={solution?.type} data-stage={replayStage} style={liquidStyle}
         width={width} height={height} fill={solution ? solutionColors[solution.to] : immersedGas ? liquids.at(-1)?.chemical.color : '#d7e9ed'} fillOpacity={solution || immersedGas ? '0.65' : '0.55'} /> : liquids.map((sample, index) => {
         const bandHeight = height * (sample.visualQuantity / total)
