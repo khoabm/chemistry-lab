@@ -429,6 +429,8 @@ h3 { font-size: 14px; font-weight: 600; }
 .lamp-details .action-button { margin-top: var(--space-3); }
 .heating-status { margin: var(--space-3) 0; font-size: 13px; line-height: 1.6; }
 .heating-status .is-heating { color: #80541c; font-weight: 600; }
+.heat-progress { height: 8px; margin: var(--space-2) 0; border-radius: 999px; background: #eadfca; overflow: hidden; }
+.heat-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e7b25c, #c9742a); transition: width 400ms linear; }
 
 /* Experiment typography stays local; shared detail-dialog styles remain intact. */
 .lab-observations > .experiment-tabpanel .container-details { padding-top: var(--space-4); }

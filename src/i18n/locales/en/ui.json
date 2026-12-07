@@ -274,5 +274,6 @@
   "effect.gas.immersed": "Gas bubbles form on the immersed zinc surface.",
   "result.immersedGasLegend": "Hydrogen bubbles rise from the immersed zinc, not from boiling. The remaining gray zinc and finite illustration do not measure consumption.",
   "result.safety": "Demonstration limits",
-  "result.hydrogenSafety": "Hydrogen is flammable. Ignition and heating safety are not simulated; this is not a real-laboratory procedure."
+  "result.hydrogenSafety": "Hydrogen is flammable. Ignition and heating safety are not simulated; this is not a real-laboratory procedure.",
+  "heat.progress": "Progress toward the teaching milestone"
 }

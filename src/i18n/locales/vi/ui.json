@@ -274,5 +274,6 @@
   "effect.solid.pale-white": "Chất rắn nhạt màu đi nhiều hoặc chuyển sang màu trắng.",
   "effect.warming": "Nhiệt độ tăng nhẹ; không có kết tủa hay khí tạo thành.",
   "help.quantities": "Dung dịch là mẫu chất lỏng; Chất rắn là mẫu chất rắn. Mỗi lần nhấp thêm một đơn vị đơn giản hoá, không phải mL hay mol đo được.",
-  "help.limits": "Chỉ hỗ trợ các minh hoạ Trộn và Đun nóng đã đăng ký. Nồng độ và nhiệt độ chính xác không được mô hình hoá. Phòng thí nghiệm ảo này không thay thế hướng dẫn và quy trình an toàn trong phòng thí nghiệm thật."
+  "help.limits": "Chỉ hỗ trợ các minh hoạ Trộn và Đun nóng đã đăng ký. Nồng độ và nhiệt độ chính xác không được mô hình hoá. Phòng thí nghiệm ảo này không thay thế hướng dẫn và quy trình an toàn trong phòng thí nghiệm thật.",
+  "heat.progress": "Tiến độ tới mốc minh họa"
 }
