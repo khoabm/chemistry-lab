@@ -32,13 +32,13 @@ export function ReactionEffectsVisual({ effects, layout, presentation = complete
               </g>}
               <g className="precipitate-bed">
                 <path d={`M${x} ${bottom - 5}l${width * 0.15}-1 ${width * 0.15} 0.8 ${width * 0.2}-1.6 ${width * 0.2} 1 ${width * 0.15}-0.7 ${width * 0.15} 1.5v7H${x}Z`}
-                  stroke="#62736b" strokeOpacity="0.7" strokeWidth="0.65" />
+                  stroke={style.edgeColor} strokeOpacity="0.85" strokeWidth={style.edgeWidth} />
                 <path className="deposit-texture" d={`M${x + 3} ${bottom - 3}h${width * 0.2}m3 1h${width * 0.15}m3-1h${width * 0.2}`}
                   fill="none" stroke="#62736b" strokeOpacity="0.4" strokeWidth="0.6" />
               </g>
               {flocPositions.slice(0, style.clumps).map((offset, index) => <path key={offset} className="precipitate-particle"
                 d={`M${x + 2 + (width - 4) * offset} ${bottom - 5 - index % 3}l${-0.7 * style.size}${-0.5 * style.size} ${0.25 * style.size}${-0.75 * style.size} ${0.85 * style.size}${-0.2 * style.size} ${0.65 * style.size} ${0.75 * style.size}${-0.35 * style.size} ${0.75 * style.size}Z`}
-                stroke={style.edgeColor} strokeOpacity="0.85" strokeWidth={style.edgeWidth}
+                stroke={style.edgeColor} strokeOpacity="0.8" strokeWidth={style.edgeWidth * 0.55}
                 style={{ '--fall-start': `${-height * (0.45 + index % 3 * 0.1)}px`, '--settle-delay': `${index % 4 * 0.22}s` } as CSSProperties} />)}
             </g>
           )}
