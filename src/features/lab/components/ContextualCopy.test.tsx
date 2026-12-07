@@ -22,11 +22,12 @@ const details = (container: ContainerState) => <ContainerDetails container={cont
 describe('contextual teaching copy', () => {
   it.each(['en', 'vi'] as const)('keeps Materials action guidance/search and unit explanations in Help (%s)', (locale) => {
     const { t } = createLocalization(locale)
+    const silverName = locale === 'vi' ? 'Bạc nitrat' : 'Silver nitrate'
     render(<LabPage />)
     fireEvent.change(screen.getByRole('combobox', { name: 'Language' }), { target: { value: locale } })
     const palette = screen.getByRole('region', { name: t('materials.chemicals') })
     expect(within(palette).getByText(t('materials.selectContainer'))).toBeInTheDocument()
-    const silver = within(palette).getByRole('button', { name: t('action.add', { name: 'Silver nitrate' }) })
+    const silver = within(palette).getByRole('button', { name: t('action.add', { name: silverName }) })
     expect(silver).toBeDisabled()
     expect(silver).toHaveAccessibleDescription(expect.stringContaining('AgNO₃'))
     fireEvent.click(screen.getByRole('button', { name: t('action.add', { name: t('equipment.beaker') }) }))
@@ -37,14 +38,16 @@ describe('contextual teaching copy', () => {
     expect(within(palette).getAllByRole('button', { name: /^(Add |Thêm )/ })).toEqual([silver])
     expect(within(palette).queryByText(/not mL or mol|Units are illustrative/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByText(t('help.title'), { selector: 'summary' }))
-    expect(screen.getByRole('region', { name: t('help.controlsTitle') })).toHaveTextContent('Each click adds one simplified unit, not a measured mL or mole.')
+    expect(screen.getByRole('region', { name: t('help.controlsTitle') })).toHaveTextContent(locale === 'vi' ? 'Mỗi lần nhấp thêm một đơn vị đơn giản hoá' : 'Each click adds one simplified unit, not a measured mL or mole.')
     fireEvent.click(silver)
-    expect(screen.getByRole('list', { name: t('sample.contentsList') })).toHaveTextContent('AgNO₃ · Silver nitrate')
+    expect(screen.getByRole('list', { name: t('sample.contentsList') })).toHaveTextContent(`AgNO₃ · ${silverName}`)
   })
 
   it.each(['en', 'vi'] as const)('shows one empty/ready next step and keeps scientific captions only for filled samples (%s)', (locale) => {
     const instance = createLocalization(locale)
     const { t } = instance
+    const silverName = locale === 'vi' ? 'Bạc nitrat' : 'Silver nitrate'
+    const sodiumChlorideName = locale === 'vi' ? 'Natri clorua' : 'Sodium chloride'
     const view = (container: ContainerState) => <I18nextProvider i18n={instance}>{details(container)}</I18nextProvider>
     const { rerender } = render(view(empty))
     const status = screen.getByRole('status', { name: t('sample.contentsStatus') })
@@ -56,17 +59,17 @@ describe('contextual teaching copy', () => {
     expect(screen.getByRole('button', { name: t('action.empty') })).toBeDisabled()
     rerender(view(filled))
     expect(screen.getByRole('status', { name: t('sample.contentsStatus') })).toBe(status)
-    expect(status).toHaveTextContent('Silver nitrate, 1')
+    expect(status).toHaveTextContent(`${silverName}, 1`)
     expect(screen.getAllByText(t('sample.nextReady'))).toHaveLength(1)
     expect(screen.queryByText(t('sample.empty'))).not.toBeInTheDocument()
     expect(screen.queryByText(/Press Mix to check for a supported reaction/)).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: t('action.empty') })).toHaveAccessibleDescription(t('sample.emptyHint'))
-    expect(screen.getByText(t('sample.quantityHint'))).toHaveTextContent('the list records starting substances and the drawing illustrates the result')
+    expect(screen.getByText(t('sample.quantityHint'))).toHaveTextContent(locale === 'vi' ? 'danh sách ghi các chất ban đầu' : 'the list records starting substances and the drawing illustrates the result')
     const result = evaluateReaction({ contents: filled.contents, trigger: 'mix' })
     rerender(view({ ...filled, reactionResult: result }))
     expect(screen.queryByText(t('sample.nextReady'))).not.toBeInTheDocument()
     expect(screen.getByText(t('sample.quantityHint'))).toBeInTheDocument()
-    expect(screen.getByRole('list', { name: t('sample.contentsList') })).toHaveTextContent('NaCl · Sodium chloride')
+    expect(screen.getByRole('list', { name: t('sample.contentsList') })).toHaveTextContent(`NaCl · ${sodiumChlorideName}`)
   })
 
   it('prioritizes pending Heat guidance even when an earlier Mix result exists', () => {

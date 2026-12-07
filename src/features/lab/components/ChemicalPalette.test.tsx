@@ -95,9 +95,9 @@ describe('chemical catalog search', () => {
     expect(screen.getByRole('button', { name: 'Thêm Tên kiểm thử' })).toHaveTextContent('CuSO₄')
     query('Copper(II) sulfate')
     expect(chemicalActions()).toHaveLength(2)
-    expect(screen.getByRole('button', { name: 'Thêm Copper(II) sulfate pentahydrate' })).toBeInTheDocument()
-    query('Hydrochloric acid') // Missing Vietnamese chemistry stays searchable through English fallback.
-    expect(screen.getByRole('button', { name: 'Thêm Hydrochloric acid' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Thêm Đồng(II) sunfat ngậm 5 nước' })).toBeInTheDocument()
+    query('Hydrochloric acid') // Canonical English remains searchable in Vietnamese.
+    expect(screen.getByRole('button', { name: 'Thêm Axit clohiđric' })).toBeInTheDocument()
     act(() => { void instance.changeLanguage('en') })
     expect(search()).toHaveValue('Hydrochloric acid')
     expect(screen.getByRole('button', { name: 'Add Hydrochloric acid' })).toBeInTheDocument()
@@ -135,7 +135,7 @@ describe('search stays outside laboratory state', () => {
     expect(live.mock.calls.at(-1)?.[0][0]?.reactionResult).toBe(originalContainer?.reactionResult)
     expect(live.mock.results.at(-1)?.value).toBe(snapshot)
     expect(evaluate).toHaveBeenCalledTimes(evaluations)
-    expect(screen.getByRole('status', { name: 'Kết quả trộn' })).toHaveTextContent('Acid and bicarbonate gas formation')
+    expect(screen.getByRole('status', { name: 'Kết quả trộn' })).toHaveTextContent('Axit tác dụng với natri hiđrocacbonat tạo khí')
     act(() => vi.advanceTimersByTime(8000))
     expect(sample.querySelector('[data-reaction-effect="gas"]')).not.toBeInTheDocument()
   })

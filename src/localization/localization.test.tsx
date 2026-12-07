@@ -10,6 +10,7 @@ import { chemistryCopy, enChemicalNames, enReactionNames, enReactionExplanations
 import { chemicals } from '../simulation/chemicals/catalog'
 import { mixReactions } from '../simulation/reactions/mixReactions'
 import { heatReactions } from '../simulation/reactions/heatReactions'
+import type { ReactionId } from '../simulation/reactions/types'
 import { LabPage } from '../features/lab/components/LabPage'
 import * as engine from '../simulation/engine/evaluateReaction'
 import * as dynamics from '../features/lab/hooks/useReactionDynamics'
@@ -60,8 +61,8 @@ describe('M10 canonical resources and explicit fallback', () => {
   it('uses English for intentionally missing VI and invalid empty overrides, never keys/blank/undefined', () => {
     const instance = createLocalization('vi')
     const t = instance.getFixedT('vi', 'ui')
-    expect(vi).not.toHaveProperty('effect.gas.liquid')
-    expect(t('effect.gas.liquid')).toBe('Gas bubbles are produced.')
+    expect(vi).toHaveProperty('effect.gas.liquid')
+    expect(t('effect.gas.liquid')).toBe('Có bọt khí sinh ra.')
     expect(t('action.add', { name: 'HCl' })).toBe('Thêm HCl')
     for (const key of Object.keys(en) as (keyof typeof en)[]) {
       const parameters = Object.fromEntries([...en[key].matchAll(/\{\{(\w+)\}\}/g)].map((match) => [match[1], 'example']))
@@ -72,17 +73,28 @@ describe('M10 canonical resources and explicit fallback', () => {
     }
     for (const missing of [undefined, null, '', '   ']) {
       const invalid = createLocalization('vi')
+      invalid.removeResourceBundle('vi', 'ui')
       invalid.addResourceBundle('vi', 'ui', readContent({ 'effect.gas.liquid': missing }))
       expect(invalid.t('effect.gas.liquid')).toBe('Gas bubbles are produced.')
     }
     const copy = chemistryCopy(instance)
-    expect(copy.reactionName('R7', 'Provided result name')).toBe('Provided result name')
-    expect(copy.reactionExplanation('R7', 'Provided explanation')).toBe('Provided explanation')
-    for (const chemical of chemicals) expect(copy.chemicalName(chemical.id)).toBe(chemical.id === 'water' ? 'Nước' : chemical.name)
+    expect(copy.reactionName('R7', 'Provided result name')).toBe('Nhiệt phân đồng(II) cacbonat bazơ')
+    expect(copy.reactionName('R99' as ReactionId, 'Provided result name')).toBe('Provided result name')
+    expect(copy.reactionExplanation('R99' as ReactionId, 'Provided explanation')).toBe('Provided explanation')
+    const content = viChemistry as Record<string, string>
+    for (const chemical of chemicals) {
+      expect(content[`chemical.${chemical.id}`]).toBeTruthy()
+      expect(copy.chemicalName(chemical.id)).toBe(content[`chemical.${chemical.id}`])
+    }
     for (const reaction of [...mixReactions, ...heatReactions]) {
-      expect(copy.reactionName(reaction.id)).toBe(reaction.name)
-      expect(copy.reactionExplanation(reaction.id)).toBe(reaction.observation)
-      for (const product of reaction.products) expect(copy.productName(product)).toBe(product.name)
+      expect(copy.reactionName(reaction.id)).toBe(content[`reaction.${reaction.id}.name`])
+      expect(copy.reactionExplanation(reaction.id)).toBe(content[`reaction.${reaction.id}.explanation`])
+      expect(content[`reaction.${reaction.id}.name`]).toBeTruthy()
+      expect(content[`reaction.${reaction.id}.explanation`]).toBeTruthy()
+      for (const product of reaction.products) {
+        expect(content[`product.${product.id}`]).toBeTruthy()
+        expect(copy.productName(product)).toBe(content[`product.${product.id}`])
+      }
     }
   })
 
@@ -177,8 +189,8 @@ describe('runtime localization without laboratory changes', () => {
     expect(item).toHaveAttribute('data-equipment-id', id)
     expect(item).toHaveAttribute('style', position)
     expect(screen.getByRole('button', { name: 'Trộn' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: 'Thêm Copper(II) sulfate' })).toHaveAccessibleDescription(/CuSO₄/)
-    expect(screen.getByRole('list', { name: 'Thành phần trong dụng cụ' })).toHaveTextContent('CuSO₄ · Copper(II) sulfate')
+    expect(screen.getByRole('button', { name: 'Thêm Đồng(II) sunfat' })).toHaveAccessibleDescription(/CuSO₄/)
+    expect(screen.getByRole('list', { name: 'Thành phần trong dụng cụ' })).toHaveTextContent('CuSO₄ · Đồng(II) sunfat')
     expect([...document.querySelectorAll('.chemical-palette-item strong')].map((node) => node.textContent)).toEqual(chemicals.map((chemical) => chemical.formula))
     expect(screen.getByRole('status', { name: 'Thành phần mẫu' })).toHaveAttribute('aria-live', 'off')
     const feedback = document.querySelector('.workspace-message')
@@ -195,7 +207,7 @@ describe('runtime localization without laboratory changes', () => {
   it('localizes no-reaction, Empty and Reset without resetting the language preference', () => {
     render(<LabPage />)
     switchTo('vi')
-    click('Thêm Ống nghiệm'); click('Thêm Sodium chloride'); click('Trộn')
+    click('Thêm Ống nghiệm'); click('Thêm Natri clorua'); click('Trộn')
     expect(screen.getByRole('status', { name: 'Kết quả trộn' })).toHaveTextContent('Không có phản ứng quan sát được.')
     expect(screen.getByRole('tab', { name: 'Kết quả' })).toHaveAttribute('aria-selected', 'true')
     fireEvent.click(screen.getByRole('tab', { name: 'Mẫu' })); click('Làm rỗng dụng cụ')
@@ -226,7 +238,7 @@ describe('runtime localization without laboratory changes', () => {
     expect(live.mock.results.at(-1)?.value.get(container?.id)?.startedAt).toBe(startedAt)
     expect(screen.getByRole('region', { name: 'Phương trình phản ứng' })).toHaveTextContent(equation ?? '')
     expect(screen.getByRole('status', { name: 'Kết quả trộn' })).toHaveAttribute('aria-live', 'off')
-    expect(screen.getByText('Gas bubbles are produced.')).toBeInTheDocument()
+    expect(screen.getByText('Có bọt khí sinh ra.')).toBeInTheDocument()
     tick(4999)
     expect(document.querySelector('.workspace-equipment [data-reaction-effect="gas"]')).toBeInTheDocument()
     tick(1)
@@ -292,7 +304,7 @@ describe('runtime localization without laboratory changes', () => {
     expect(screen.getByRole('button', { name: 'Đèn cồn 1' })).toHaveAccessibleDescription(/Đèn đang cháy/)
     expect(screen.getByRole('status', { name: 'Trạng thái đun mẫu' })).toHaveTextContent('Đang đun')
     tick(r7TeachingWaitMs / 2)
-    expect(screen.getByRole('status', { name: 'Kết quả khi đun' })).toHaveTextContent('Thermal decomposition of copper carbonate')
+    expect(screen.getByRole('status', { name: 'Kết quả khi đun' })).toHaveTextContent('Nhiệt phân đồng(II) cacbonat bazơ')
     const result = live.mock.calls.at(-1)?.[0][0]?.reactionResult
     const evaluations = evaluate.mock.calls.length
     switchTo('en')

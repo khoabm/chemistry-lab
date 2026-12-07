@@ -31,7 +31,16 @@ on 2026-10-22; see `docs/ADVANCED_2D_EXTENSION.md` and
 were each explicitly deferred. R10 implementation and local QA are delivered on
 the extension branch, pending independent final review; R8's visual contract and the physical-process engine
 remain unchanged. This does not approve M13 completion or merge. Neither
-M13 nor its extension is merged or declared complete by this roadmap entry.
+M13 nor its extension is declared complete by this roadmap entry.
+
+**Integration update — 2026-12-07:** with explicit user authorization, the M13 R9 baseline and
+the R10 extension (branch `M13-advanced-2d-extension`) are integrated into `main` through a
+reviewed pull request on `khoabm/chemistry-lab`. Local validation on the integrated tree:
+typecheck, 676 tests / 61 files and production build passed; lint is verified by hosted CI
+(local `node_modules` was incomplete). The Browser paint-order recheck recorded in
+`plans/m13-advanced-2d-extension.md` and independent scientific/teacher review remain open,
+C1/C2 stay deferred, and no `M12` milestone exists in the record. Merge does not by itself
+mark M13 complete or advance the numbered milestone label.
 
 Historical milestone branches (`M0`, `M1`, …, `M11`) preserve the earlier
 sequence. Newly approved feature branches need not follow that naming scheme.
